@@ -15,10 +15,12 @@ sportslab-official/
 ├── robots.txt                  # Sitemap: https://sports-lab.kr/sitemap.xml
 ├── sitemap.xml                 # https://sports-lab.kr/ (lastmod 2026-12-24)
 ├── fonts/
-│   └── PretendardVariable.woff2   # 페이지에 등장하는 모든 문자 + ASCII·기호 서브셋(625자, 약 126KB, OFL)
+│   └── PretendardVariable.woff2   # 페이지에 등장하는 모든 문자 + ASCII·기호 서브셋(636자, 약 127KB, OFL)
 ├── images/
 │   ├── logo-sportslab.png      # 공식 로고 ① 스포츠산업연구소(Sports Industry Lab) — 512×512, 투명 PNG
 │   ├── logo-underwater.png     # 공식 로고 ② AQUATIKA · Under Water LAB — 512×512, 투명 PNG(물개 몸통 흰색 유지)
+│   ├── logo-padi.png           # PADI 공식 로고(IMG_0653) — 512×555, 투명 PNG(바깥 흰 배경만 투명화)
+│   ├── logo-padi-60.png        # PADI 60주년 엠블럼(IMG_0654, 1966–2026) — 512×503, 투명 PNG
 │   ├── logo-scubaholic.png     # 공식 로고 ③ SCUBAHOLIC Diving — 512×512, 투명 PNG(물개 몸통 흰색 유지)
 │   ├── favicon.png             # 64×64 (logo-sportslab 파생)
 │   ├── apple-touch-icon.png    # 180×180 흰 배경 풀블리드 정사각 패딩
@@ -51,10 +53,10 @@ sportslab-official/
 - **Hero**: `물속에서 찾는 새로운 삶의 가능성, 스포츠산업연구소` + `dome-exterior.jpg` + 신뢰 배지 4개(`약 25℃ 돔형 히팅풀` · `수중 조류발생기` · `스포츠바우처 가맹` · `민간자격 발급기관`) + CTA(`카카오톡 상담하기`, `프로그램 둘러보기`)
 - **연구소 소개 `#company`**
   - **브랜드 패밀리 3종 스트립(BRAND FAMILY)**: `스포츠산업연구소`(Sports Industry Lab · 본원·연구·민간자격) / `AQUATIKA · Under Water LAB`(수중운동·발달장애·수중재활) / `SCUBAHOLIC Diving`(PADI 교육·투어·제주점) — 각 카드 클릭 시 `#company` / `#aquatika` / `#scubaholic`으로 이동
-  - 소개 · 팩트 4 · 대표 카드(이명욱, PADI #491930) · 미션·비전·핵심가치 · 두 센터 · 회사 연혁(2019~2026) · 강사 소개(이명욱, JIHYO HYEON) · 스포츠강좌이용권 2종
+  - 소개 · 팩트 4 · 대표 카드(이명욱, PADI #491930) · 미션·비전·핵심가치 · 두 센터 · 회사 연혁(2019~2026) · 강사 소개(이명욱, JIHYO HYEON, 김종윤) · 스포츠강좌이용권 2종
   - **민간자격 발급기관(PQI)**: 수중운동지도사 — `제2023-000139호` / 심리운동지도사 — `제2024-000051호` + 각주(`자격기본법` 제17조, 한국직업능력연구원 정식 등록, 국가공인자격 아님) + **인증서·e-card 예시(SAMPLE) 카드 2장**(원본 사진·이름·생년월일·발급번호·직인 미사용, HTML/CSS 목업 + 대각선 `SAMPLE` 워터마크)
 - **AQUATIKA `#aquatika`**: 공식 로고 원형 배지 + 섹션 헤드 → **2열 영상 쇼케이스**(`동적 수중운동 (바드라가즈링 스타일)` / `수중 조류발생기 트레이닝`, 모바일 1열, 재생·일시정지 토글) → 수중운동 소개 · 실제 시설(제원 4 + 3D 갤러리 3 + 실제 사진 3) · 동적 수중운동·재활 4카드 · 영유아·아동 3단계 · 교육 프로그램 6종 · 진행 4단계 · 시설·안전 안내 · 예약·상담 신청
-- **스쿠버홀릭 `#scubaholic`** — 방문자 시선 순서: 공식 로고 원형 배지 + 섹션 헤드 → **2열 영상 쇼케이스**(`수영장(제한수역) 스쿠버 교육` / `제주 바다(개방수역) 스쿠버 교육`, 모바일 1열) → **① 스쿠버홀릭 제주는 어떤 곳인가요?**(Safety First·Expertise·Experience 3카드 · `scuba-pool.jpg` · 신뢰 포인트 4 · 서비스 4) → **② PADI란? 그리고 교육 과정**(PADI 소개 패널 + 통계 4(카운트업) + 단계별 로드맵 + 스페셜티 4종 + 장애인 스킨스쿠버) → **③ 국내·외 투어** & **장비 렌탈 및 안내** → **④ 「등록·예약 후 바로 쓰는 스쿠버홀릭 도구」** 컴팩트 3칩 → 상담 안내
+- **스쿠버홀릭 `#scubaholic`** — 방문자 시선 순서: 공식 로고 원형 배지 + 섹션 헤드 → **2열 영상 쇼케이스**(`수영장(제한수역) 스쿠버 교육` / `제주 바다(개방수역) 스쿠버 교육`, 모바일 1열) → **① 스쿠버홀릭 제주는 어떤 곳인가요?**(Safety First·Expertise·Experience 3카드 · `scuba-pool.jpg` · 신뢰 포인트 4 · 서비스 4) → **② PADI란? 그리고 교육 과정**(PADI·60주년 엠블럼 배지 2종 + `PADI 공식 교육 커리큘럼 · #491930` + PADI 소개 패널 + 통계 4(아이콘·카운트업) + 흐름 화살표 로드맵 + 스페셜티 4종 + 장애인 스킨스쿠버) → **③ 국내·외 투어** & **장비 렌탈 및 안내** → **④ 「등록·예약 후 바로 쓰는 스쿠버홀릭 도구」** 컴팩트 3칩 → 상담 안내
   - `PADI 학생기록·동의서` → https://myounguk.github.io/padi-student/ (KO/EN)
   - `SCUBA 투어 동의서` → https://myounguk.github.io/scuba-tour/ (KO/EN)
   - `제주 바람·파도·물때` → https://myounguk.github.io/jeju-wind/
@@ -68,6 +70,19 @@ sportslab-official/
 - 배치: 헤더(logo-sportslab) · `#company` 브랜드 패밀리 3종 · `#aquatika`/`#scubaholic` 원형 배지 · 푸터 3종 · favicon/apple-touch-icon.
 - 생성 스크립트: `work/sportslab-official-source/make_logos.py` (원본 `attachments/`는 사이트 폴더에 복사하지 않음).
 
+### PADI 엠블럼 · 시각 요소 (2026-12-24)
+- **`images/logo-padi.png`** ← `attachments/2026-12-24/IMG_0653-790e8222ee2e4925a0b5b31964d14e42.jpg`(IMG_0652 체크무늬 스크린샷은 사용 안 함): 바깥 흰 배경만 가장자리 flood-fill 투명화, 지구본 내부 흰 격자·다이버 윤곽은 불투명 유지 → 512×555 RGBA.
+- **`images/logo-padi-60.png`** ← `IMG_0654-c2fb36a239534cf9b1b544efd3a0607f.jpg`(PADI 60 · 1966–2026 · SEEK ADVENTURE · SAVE THE OCEAN): 바깥 흰 배경만 transparent, 지구본 흰 격자선이 배경과 닿아 투명화되지 않도록 지구본 보호 원(중심 602,919 · 반지름 167px) 내부 흰색 불투명 유지 → 512×503 RGBA.
+- 생성 스크립트: `work/sportslab-official-source/make_padi_logo.py` (3종 배경 프리뷰 `padi-logo-preview.png`).
+- `#scubaholic-courses` 제목: 흰 라운드 배지 2개(PADI·60주년)를 나란히 두고 그 옆에 `PADI 공식 교육 커리큘럼 · #491930` 칩 + 제목 + 부제. 모바일(≤640)은 배지 위·제목 아래.
+- 통계 4카드: 미니멀 SVG 아이콘(`i-pin` 센터·리조트 / `i-users` 전문 회원 / `i-award` 공인 다이버 / `i-shield` 교육 표준).
+- 로드맵: STEP 카드 사이 흐름 화살표 배지(PC 가로 `→`, ≤1080px 세로 `↓`), STEP 01/02/03 배지 색상 계단(틸→딥틸→네이비).
+
+### 강사 소개 3인 (2026-12-24)
+- **이명욱**: 기존 약력 유지 + `겸직`에 영남대학교 사범대 특수체육교육학과 겸임교수 · 제주특별자치도 체육회 이사 추가(대표 소개 카드에도 반영).
+- **김종윤**(`KIM JONG YOON`) 신규 — 스포츠산업연구소 매니저 · 영남대학교 석사(특수체육전공) · 스포츠테이핑 1급 · 수중운동지도사 1급 · 수중심리운동지도사 1급 · 스포츠마사지사.
+- 카드 상단 이니셜 아바타 배지(ML · JH · KJY)로 통일. PC 3열 / ≤1080px 태블릿 2열(세 번째 카드 한 줄 전체) / ≤640px 모바일 1열.
+
 ### 실제 시설 사진 교체 (2026-12-24)
 - 사용자가 보낸 현재 돔형 풀 사진 3장(세로 원본을 가로 전체 × 16:9로 크롭, 1200×675 JPEG 최적화)으로 `A`·`B`·`C` 3장을 현재 실제 풀장 사진으로 통일.
   - A `real-dome-pool.jpg` ← `IMG_5217` (낮, 투명 아치 돔과 푸른 하늘·에메랄드 수조, y0=780 중앙-하단 균형 크롭) — “하늘이 열리는 아치형 돔 풀”
@@ -77,7 +92,7 @@ sportslab-official/
 - 생성 스크립트: `work/sportslab-official-source/make_pool_photos.py` (원본 `attachments/2026-12-24/`는 사이트 폴더에 복사하지 않음).
 
 ### 모션 · 영상 (2026-12-24 추가, 외부 라이브러리 0건)
-- **스크롤 등장(간이 AOS)**: 156개 요소에 `.reveal` — `IntersectionObserver`로 진입 시 `opacity 0→1`, `translateY(22px)→0`, 같은 줄 카드는 70ms 스태거(`--reveal-delay`). 이미 뷰포트 안 요소·IO 미지원·오류 시 즉시 표시, `prefers-reduced-motion: reduce`에서는 모션 자체를 켜지 않음(`html.motion` 미부여 → 콘텐츠 항상 보임).
+- **스크롤 등장(간이 AOS)**: 157개 요소에 `.reveal` — `IntersectionObserver`로 진입 시 `opacity 0→1`, `translateY(22px)→0`, 같은 줄 카드는 70ms 스태거(`--reveal-delay`). 이미 뷰포트 안 요소·IO 미지원·오류 시 즉시 표시, `prefers-reduced-motion: reduce`에서는 모션 자체를 켜지 않음(`html.motion` 미부여 → 콘텐츠 항상 보임).
 - **호버 확대·들림**: 카드(브랜드 3종·시설 갤러리·신뢰 포인트·로드맵/프로그램·투어·수강료/파트너 유형·인증서 등) `translateY(-4px)` + 그림자, 사진 래퍼 `overflow:hidden` 안의 `<img>` `scale(1.04)`.
 - **스크롤 진행 바**: 헤더 하단 3px, `#1d8a99`→`#42aab5`, `transform: scaleX()`.
 - **PADI 통계 카운트업**: `6,600` · `128,000` · `3천만+` · `60년+` — 뷰포트 진입 시 1회만 카운트, 종료 시 원래 텍스트와 완전히 동일.
