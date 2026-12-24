@@ -29,9 +29,10 @@ sportslab-official/
 │   ├── dome-exterior.jpg       # 서귀포 본점 야외 아치형 돔 풀 3D 도면 외관 (1200×960) — 히어로·3D 갤러리
 │   ├── dome-cutaway.jpg        # 지붕을 연 컷어웨이 3D 도면 (1200×960)
 │   ├── dome-inside.jpg         # 수조 내부·입수 사다리·수중 조류발생기 3D 도면 (1200×960)
-│   ├── real-dome-pool.jpg      # 실제 본점 돔 내부 수조 사진 (기존 닷홈 /umap 업로드 이미지, 1200×676)
-│   ├── real-dome-gear.jpg      # 실제 본점 수조·장비 사진 (기존 닷홈 /umap 업로드 이미지, 1200×676)
-│   ├── real-lounge.jpg         # 실제 본점 상담·라운지 사진 (기존 닷홈 /umap 업로드 이미지, 1200×676)
+│   ├── real-dome-pool.jpg      # 실제 본점 투명 아치형 돔·수조 사진 (2026-12-24 사용자 제공 IMG_5217 크롭, 1200×675)
+│   ├── real-dome-gear.jpg      # 실제 본점 데크 입구·POOL RULES·부력 도구 사진 (IMG_6073 크롭, 1200×675)
+│   ├── real-dome-night.jpg     # 실제 본점 조명 아래 맑은 수조 사진 (IMG_7040 크롭, 1200×675)
+│   ├── real-lounge.jpg         # 실제 본점 상담·라운지 사진 (기존 닷홈 /umap, 1200×676) — 현재 페이지 미사용·보관
 │   ├── program-child.jpg       # 아동 수중운동 사진 (기존 닷홈 /under1 업로드, 600×400)
 │   ├── program-adult.jpg       # 성인 재활 운동 사진 (기존 닷홈 /under1 업로드, 600×400)
 │   ├── scuba-pool.jpg          # 스쿠버 연습 현장 사진 (기존 닷홈 /company3 업로드, 550×534)
@@ -66,6 +67,14 @@ sportslab-official/
 - AQUATIKA 수중운동 로고는 사용자 최종 선택에 따라 **새 물개 시안(`downloads/aquatika-seal-logo-draft.png`, 보존)**을 원본으로 사용.
 - 배치: 헤더(logo-sportslab) · `#company` 브랜드 패밀리 3종 · `#aquatika`/`#scubaholic` 원형 배지 · 푸터 3종 · favicon/apple-touch-icon.
 - 생성 스크립트: `work/sportslab-official-source/make_logos.py` (원본 `attachments/`는 사이트 폴더에 복사하지 않음).
+
+### 실제 시설 사진 교체 (2026-12-24)
+- 사용자가 보낸 현재 돔형 풀 사진 3장(세로 원본을 가로 전체 × 16:9로 크롭, 1200×675 JPEG 최적화)으로 `A`·`B`·`C` 3장을 현재 실제 풀장 사진으로 통일.
+  - A `real-dome-pool.jpg` ← `IMG_5217` (낮, 투명 아치 돔과 푸른 하늘·에메랄드 수조, y0=780 중앙-하단 균형 크롭) — “하늘이 열리는 아치형 돔 풀”
+  - B `real-dome-gear.jpg` ← `IMG_6073` (원목 데크 입구·POOL RULES 안내판·수조·부력 도구, y0=820) — “데크 입구와 안전 안내”
+  - C `real-dome-night.jpg` ← `IMG_7040` (조명 아래 맑고 푸른 수조와 반짝이는 아치 천장, y0=700) — “조명 아래 맑은 수조”
+- `#map` 찾아오는 길 지점 카드 사진(`real-dome-pool.jpg`)도 새 사진으로 자동 교체. 예전 상담·대기 라운지 사진(`real-lounge.jpg`)은 파일만 보관(현재 페이지 미사용).
+- 생성 스크립트: `work/sportslab-official-source/make_pool_photos.py` (원본 `attachments/2026-12-24/`는 사이트 폴더에 복사하지 않음).
 
 ### 모션 · 영상 (2026-12-24 추가, 외부 라이브러리 0건)
 - **스크롤 등장(간이 AOS)**: 156개 요소에 `.reveal` — `IntersectionObserver`로 진입 시 `opacity 0→1`, `translateY(22px)→0`, 같은 줄 카드는 70ms 스태거(`--reveal-delay`). 이미 뷰포트 안 요소·IO 미지원·오류 시 즉시 표시, `prefers-reduced-motion: reduce`에서는 모션 자체를 켜지 않음(`html.motion` 미부여 → 콘텐츠 항상 보임).
