@@ -100,6 +100,7 @@ sportslab-official/
 - `program-child.jpg`·`program-adult.jpg`는 600×400 원본이라 큰 화면 카드 폭에는 충분하지만, 더 선명한 원본이 있으면 교체를 권장합니다.
 
 ## 실사이트 검증 기록 (2026-12-24, GitHub Pages, Playwright Chromium)
+- **현재 풀장 사진 교체 후(커밋 `4093bff`)**: Pages `built`. PC 1280×800 · iPhone 390×844 — HTTP 200 · 이미지 25/25 로딩 · 가로 넘침 0 · 콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0 · `Pretendard Variable` loaded. A/B/C 실사진 3장 모두 `1200×675` 로딩(`real-dome-pool.jpg` · `real-dome-gear.jpg` · `real-dome-night.jpg`), `#map` 지점 카드도 새 `real-dome-pool.jpg`로 교체 확인. 배포본 `index.html`·이미지 3장 SHA-256 로컬과 일치. 캡처: `downloads/sportslab-official-new-pool-desktop.png` · `downloads/sportslab-official-new-pool-mobile.png` (검증 스크립트 `work/sportslab-official-source/live-verify-pool.py`)
 - URL: https://myounguk.github.io/sportslab-official/ · Pages `built`(커밋 `21f7741`) · HTTPS 강제
 - **PC 1280×800 · iPhone 390×844(문서폭 390, DPR 3)**: HTTP 200 · 이미지 25/25 로딩 · `Pretendard Variable` loaded · 콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0 · 가로 넘침 0(`scrollWidth == innerWidth`)
 - **영상 4개**: `videos/aquatika-motion.mp4` · `aquatika-current.mp4` · `scuba-pool.mp4` · `scuba-ocean.mp4` 모두 HTTP 206(부분 요청 지원) · `<video>` `readyState 4` · `videoWidth 1280` · `videoHeight 720`
