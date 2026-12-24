@@ -1,1 +1,107 @@
-# sportslab-official
+# 스포츠산업연구소 공식 홈페이지 (GitHub Pages 이전용 새 버전)
+
+기존 닷홈 사이트(`https://sportslab.dothome.co.kr`)의 메뉴와 실제 내용을 승계하고, `downloads/aquatika-brand-landing`의
+디자인 톤(오프화이트 `#f7f3ec` · 딥 오션 네이비 `#0f2d46` · 제주 아쿠아 틸 `#1d8a99` · 샌드 앰버 `#d99b43`)과
+Pretendard Variable 자체 서브셋 폰트를 계승한 **단일 정적 페이지**입니다.
+프레임워크·외부 CDN·외부 스크립트 없이 이 폴더만 그대로 올리면 동작합니다(GitHub Pages 등). 실제 저장소 생성·푸시는 하지 않았습니다.
+
+## 구성
+
+```
+sportslab-official/
+├── index.html                  # 전체 페이지 (HTML + CSS + JS 인라인, 약 216KB)
+├── robots.txt                  # Sitemap: https://sports-lab.kr/sitemap.xml
+├── sitemap.xml                 # https://sports-lab.kr/ (lastmod 2026-12-24)
+├── fonts/
+│   └── PretendardVariable.woff2   # 페이지에 등장하는 모든 문자 + ASCII·기호 서브셋(625자, 약 126KB, OFL)
+├── images/
+│   ├── logo-sportslab.png      # 공식 로고 ① 스포츠산업연구소(Sports Industry Lab) — 512×512, 투명 PNG
+│   ├── logo-underwater.png     # 공식 로고 ② AQUATIKA · Under Water LAB — 512×512, 투명 PNG(물개 몸통 흰색 유지)
+│   ├── logo-scubaholic.png     # 공식 로고 ③ SCUBAHOLIC Diving — 512×512, 투명 PNG(물개 몸통 흰색 유지)
+│   ├── favicon.png             # 64×64 (logo-sportslab 파생)
+│   ├── apple-touch-icon.png    # 180×180 흰 배경 풀블리드 정사각 패딩
+│   ├── aquatika-video-poster.jpg  # 동적 수중운동 영상 포스터 (1280×720)
+│   ├── current-video-poster.jpg   # 수중 조류발생기 영상 포스터 (1280×720)
+│   ├── scuba-pool-video-poster.jpg # 수영장(제한수역) 스쿠버 교육 포스터 (1280×720)
+│   ├── scuba-video-poster.jpg     # 제주 바다(개방수역) 스쿠버 교육 포스터 (1280×720)
+│   ├── dome-exterior.jpg       # 서귀포 본점 야외 아치형 돔 풀 3D 도면 외관 (1200×960) — 히어로·3D 갤러리
+│   ├── dome-cutaway.jpg        # 지붕을 연 컷어웨이 3D 도면 (1200×960)
+│   ├── dome-inside.jpg         # 수조 내부·입수 사다리·수중 조류발생기 3D 도면 (1200×960)
+│   ├── real-dome-pool.jpg      # 실제 본점 돔 내부 수조 사진 (기존 닷홈 /umap 업로드 이미지, 1200×676)
+│   ├── real-dome-gear.jpg      # 실제 본점 수조·장비 사진 (기존 닷홈 /umap 업로드 이미지, 1200×676)
+│   ├── real-lounge.jpg         # 실제 본점 상담·라운지 사진 (기존 닷홈 /umap 업로드 이미지, 1200×676)
+│   ├── program-child.jpg       # 아동 수중운동 사진 (기존 닷홈 /under1 업로드, 600×400)
+│   ├── program-adult.jpg       # 성인 재활 운동 사진 (기존 닷홈 /under1 업로드, 600×400)
+│   ├── scuba-pool.jpg          # 스쿠버 연습 현장 사진 (기존 닷홈 /company3 업로드, 550×534)
+│   └── partner.jpg             # 파트너 모집 연출 이미지 (aquatika-brand-landing에서 복사)
+├── videos/
+│   ├── aquatika-motion.mp4     # 동적 수중운동(바드라가즈링 스타일) 쇼케이스 (1280×720, 9.0초, 무음 루프)
+│   ├── aquatika-current.mp4    # 수중 조류발생기 트레이닝 쇼케이스 (1280×720, 13.9초, 무음 루프)
+│   ├── scuba-pool.mp4          # 수영장(제한수역) 스쿠버 교육 쇼케이스 (1280×720, 9.9초, 무음 루프)
+│   └── scuba-ocean.mp4         # 제주 바다(개방수역) 스쿠버 교육 쇼케이스 (1280×720, 12.1초, 무음 루프)
+└── README.md
+```
+
+## 페이지 구성 (메뉴 100% 승계)
+
+- **고정 헤더**: 공식 로고 `logo-sportslab.png` + `스포츠산업연구소` 워드마크(서브 `SPORTS LAB · SCUBAHOLIC JEJU`) · `연구소 소개` · `AQUATIKA` · `스쿠버홀릭` · `파트너 모집` · `찾아오는 길` · `카톡 상담` 버튼 · 모바일 햄버거 메뉴 · 헤더 하단 3px 스크롤 진행 바
+- **Hero**: `물속에서 찾는 새로운 삶의 가능성, 스포츠산업연구소` + `dome-exterior.jpg` + 신뢰 배지 4개(`약 25℃ 돔형 히팅풀` · `수중 조류발생기` · `스포츠바우처 가맹` · `민간자격 발급기관`) + CTA(`카카오톡 상담하기`, `프로그램 둘러보기`)
+- **연구소 소개 `#company`**
+  - **브랜드 패밀리 3종 스트립(BRAND FAMILY)**: `스포츠산업연구소`(Sports Industry Lab · 본원·연구·민간자격) / `AQUATIKA · Under Water LAB`(수중운동·발달장애·수중재활) / `SCUBAHOLIC Diving`(PADI 교육·투어·제주점) — 각 카드 클릭 시 `#company` / `#aquatika` / `#scubaholic`으로 이동
+  - 소개 · 팩트 4 · 대표 카드(이명욱, PADI #491930) · 미션·비전·핵심가치 · 두 센터 · 회사 연혁(2019~2026) · 강사 소개(이명욱, JIHYO HYEON) · 스포츠강좌이용권 2종
+  - **민간자격 발급기관(PQI)**: 수중운동지도사 — `제2023-000139호` / 심리운동지도사 — `제2024-000051호` + 각주(`자격기본법` 제17조, 한국직업능력연구원 정식 등록, 국가공인자격 아님) + **인증서·e-card 예시(SAMPLE) 카드 2장**(원본 사진·이름·생년월일·발급번호·직인 미사용, HTML/CSS 목업 + 대각선 `SAMPLE` 워터마크)
+- **AQUATIKA `#aquatika`**: 공식 로고 원형 배지 + 섹션 헤드 → **2열 영상 쇼케이스**(`동적 수중운동 (바드라가즈링 스타일)` / `수중 조류발생기 트레이닝`, 모바일 1열, 재생·일시정지 토글) → 수중운동 소개 · 실제 시설(제원 4 + 3D 갤러리 3 + 실제 사진 3) · 동적 수중운동·재활 4카드 · 영유아·아동 3단계 · 교육 프로그램 6종 · 진행 4단계 · 시설·안전 안내 · 예약·상담 신청
+- **스쿠버홀릭 `#scubaholic`** — 방문자 시선 순서: 공식 로고 원형 배지 + 섹션 헤드 → **2열 영상 쇼케이스**(`수영장(제한수역) 스쿠버 교육` / `제주 바다(개방수역) 스쿠버 교육`, 모바일 1열) → **① 스쿠버홀릭 제주는 어떤 곳인가요?**(Safety First·Expertise·Experience 3카드 · `scuba-pool.jpg` · 신뢰 포인트 4 · 서비스 4) → **② PADI란? 그리고 교육 과정**(PADI 소개 패널 + 통계 4(카운트업) + 단계별 로드맵 + 스페셜티 4종 + 장애인 스킨스쿠버) → **③ 국내·외 투어** & **장비 렌탈 및 안내** → **④ 「등록·예약 후 바로 쓰는 스쿠버홀릭 도구」** 컴팩트 3칩 → 상담 안내
+  - `PADI 학생기록·동의서` → https://myounguk.github.io/padi-student/ (KO/EN)
+  - `SCUBA 투어 동의서` → https://myounguk.github.io/scuba-tour/ (KO/EN)
+  - `제주 바람·파도·물때` → https://myounguk.github.io/jeju-wind/
+- **AQUATIKA 창립 파트너 1기 `#partner`**: 네이비 핵심 섹션 — 본점(약 25℃ 돔형 히팅풀) vs 지역 파트너(대관 시설 수온 예: 실내 온수풀 30~33℃ 등) 구분, 모집 대상 3유형, 필수 자격 4, 창립 1기 비용, 월 손익 시뮬레이션, 법률 검토 각주
+- **찾아오는 길 & 문의 `#map`**: 주소 `제주 서귀포시 막숙포로 42-4 1층`, 전화/문자 `010-2103-0966`(`tel:`/`sms:` + 복사 모달), 카카오톡 상담, 네이버지도/카카오맵, FAQ 7문항, 공식 채널, 하단 CTA 밴드
+- **푸터**: **흰 라운드 배지 안 공식 로고 3종 가로 배치**(스포츠산업연구소 · AQUATIKA · Under Water LAB · SCUBAHOLIC Diving) + 사이트맵 · 연락처 · 운영 정보
+
+### 공식 로고 3종 처리 (2026-12-24)
+- 원본은 흰 배경 JPG/PNG. **가장자리에서 flood-fill로 바깥 흰 배경만 투명화**하고, 경계 안티앨리어싱은 white→alpha 언프리멀티플라이로 부드럽게 처리 → 물개 몸통·원형 내부의 흰색은 원본 그대로 유지.
+- AQUATIKA 수중운동 로고는 사용자 최종 선택에 따라 **새 물개 시안(`downloads/aquatika-seal-logo-draft.png`, 보존)**을 원본으로 사용.
+- 배치: 헤더(logo-sportslab) · `#company` 브랜드 패밀리 3종 · `#aquatika`/`#scubaholic` 원형 배지 · 푸터 3종 · favicon/apple-touch-icon.
+- 생성 스크립트: `work/sportslab-official-source/make_logos.py` (원본 `attachments/`는 사이트 폴더에 복사하지 않음).
+
+### 모션 · 영상 (2026-12-24 추가, 외부 라이브러리 0건)
+- **스크롤 등장(간이 AOS)**: 156개 요소에 `.reveal` — `IntersectionObserver`로 진입 시 `opacity 0→1`, `translateY(22px)→0`, 같은 줄 카드는 70ms 스태거(`--reveal-delay`). 이미 뷰포트 안 요소·IO 미지원·오류 시 즉시 표시, `prefers-reduced-motion: reduce`에서는 모션 자체를 켜지 않음(`html.motion` 미부여 → 콘텐츠 항상 보임).
+- **호버 확대·들림**: 카드(브랜드 3종·시설 갤러리·신뢰 포인트·로드맵/프로그램·투어·수강료/파트너 유형·인증서 등) `translateY(-4px)` + 그림자, 사진 래퍼 `overflow:hidden` 안의 `<img>` `scale(1.04)`.
+- **스크롤 진행 바**: 헤더 하단 3px, `#1d8a99`→`#42aab5`, `transform: scaleX()`.
+- **PADI 통계 카운트업**: `6,600` · `128,000` · `3천만+` · `60년+` — 뷰포트 진입 시 1회만 카운트, 종료 시 원래 텍스트와 완전히 동일.
+- **영상 4개**(`#aquatika` 2 + `#scubaholic` 2): `autoplay muted loop playsinline preload="metadata"` + 포스터, 뷰포트 밖에서는 자동 일시정지, 우하단 재생/일시정지 토글 버튼, `prefers-reduced-motion: reduce`면 자동재생 없이 포스터 정지(수동 토글로 재생 가능).
+
+### SEO / 검색엔진 소유 확인 (기존 닷홈 head 값 승계)
+- `<link rel="canonical" href="https://sports-lab.kr">`, `og:url`, `og:image`(`https://sports-lab.kr/images/dome-exterior.jpg`)
+- `<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">`, `<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">`
+- `google-site-verification`, `naver-site-verification`, `LocalBusiness` JSON-LD, `robots.txt`, `sitemap.xml`
+
+## 동작
+- 헤더 앵커 이동(고정 헤더 높이 보정), 스크롤 시 현재 섹션 하이라이트, 모바일 햄버거 드로어
+- 문의 모달(모드 4종: `trial` · `aquatika` · `scuba` · `partner`), FAQ 아코디언 7문항, 접근성(스킵 링크·모달 포커스·ESC·`prefers-reduced-motion`)
+- 외부 요청 0건(폰트·이미지·영상·CSS·JS 모두 로컬)
+
+## 확인이 필요한 사항
+- **파트너 비용·손익 시뮬레이션·수강료**는 정식 오픈 전 초안/예시 추정치로 명시되어 있습니다. 실제 공개 전 최종 금액과 법률 검토가 필요합니다.
+- 기존 사이트의 `로그인·회원가입`은 닷홈 회원 기능이라 정적 페이지에서는 제외했습니다. 예약·상담은 카카오톡·전화·문자·문구 복사로 받습니다.
+- `sports-lab.kr`은 현재 기존 닷홈으로 넘어가는 상태입니다. GitHub Pages 새 저장소에 올린 뒤 도메인을 연결하면 `canonical`·`og:url`·`og:image`가 바로 맞게 동작합니다.
+- `program-child.jpg`·`program-adult.jpg`는 600×400 원본이라 큰 화면 카드 폭에는 충분하지만, 더 선명한 원본이 있으면 교체를 권장합니다.
+
+## 검증 기록 (2026-12-24, Playwright Chromium, file:// 로드)
+- **v3 (공식 로고 3종 · 모션 · 영상 4개 · 민간자격/SAMPLE 인증서 반영 후) — PC 1280×800 · 태블릿 820×1000 · iPhone 390×844**
+  - 가로 넘침 0건(`scrollWidth == innerWidth`: 1280/1280, 820/820, 390/390; 넘친 요소 0), 콘솔 오류 0건, 페이지 오류 0건, 실패 요청 0건
+  - 이미지 25/25 로딩(100%), `Pretendard Variable` `loaded`, 내부 앵커 끊김 0건, 외부 스크립트·이미지 0건
+  - 스크롤 등장 156/156 `is-visible`·`reveal-done`, 모션 후에도 `opacity<1` 요소 0건
+  - 영상 4개 모두 `readyState 4` · `videoWidth 1280` · `videoHeight 720` · muted · loop · playsinline · `preload="metadata"` (PC/태블릿/모바일)
+  - 영상 쇼케이스 그리드: PC·태블릿 2열, 모바일 1열 / 토글 버튼 일시정지↔재생 정상
+  - `prefers-reduced-motion: reduce`: `html.motion` 미부여, 숨겨진 `.reveal` 0건, 영상 4개 자동재생 정지(`autoplay` 제거·`paused`), 통계 원래 값 유지, 수동 토글 클릭 시 재생
+  - `IntersectionObserver` 미지원 시뮬레이션: 모션 미적용·숨겨진 요소 0건·통계 최종값 유지
+  - 카운트업: 진입 시 중간값 관찰(`2,268 → 5,368 → 6,581`) 후 최종 `6,600` · `128,000` · `3천만+` · `60년+` 원문과 일치
+  - 호버: 히어로 이미지 `scale(1.04)`, 카드 `translateY(-4px)` + 그림자 / 스크롤 진행 바 `scaleX(0)` → 중간값 → `scaleX(1)`
+  - 폰트 서브셋 재생성(625자, ASCII·공백 포함): `index.html` 등장 문자 대비 cmap 누락 **0건**
+  - `index.html` 내 이전 수업시간 기준 문구·구 학교명 문자열 0건 / `50분` 7건 · `30~33℃` 1건(파트너 예시만) · 스쿠버홀릭 섹션 순서 유지
+  - 개인정보 원문 문자열(`attachments`의 실제 인증서·영상과 관련된 이름·생년월일·발급번호·원본 파일명) `downloads/sportslab-official/` 전체 0건
+  - 스크린샷: `downloads/sportslab-official-logos-header.png` (헤더+히어로+브랜드 3종), `downloads/sportslab-official-logos-footer.png` (푸터 3종), `downloads/sportslab-official-logos-mobile.png` (아이폰 상단), `downloads/sportslab-official-aquatika-video.png` (AQUATIKA 영상 2열), `downloads/sportslab-official-scuba-video.png` (스쿠버홀릭 영상 2열)
+- **v2 (스쿠버홀릭 섹션 순서·PADI 교육·투어 개편 후)** — 위 항목 모두 통과(검증 보고서: `work/sportslab-official-source/final-verify-report.json`)
+- **v1 (초기 제작)** — 위 항목 모두 통과
