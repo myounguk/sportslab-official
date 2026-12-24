@@ -471,6 +471,18 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hint-chips{display:flex;flex-wrap:wrap;gap:6px}
 .hint-chips span{font-size:12.5px;font-weight:650;color:#d7ecf1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:5px 10px;border-radius:999px}
 
+/* ---------- Real-time booking (AQUATIKA) ---------- */
+.booking-card{position:relative;margin:26px 0 6px;padding:30px 34px;border-radius:28px;background:linear-gradient(118deg, var(--teal-deep) 0%, var(--teal-dark) 48%, var(--teal) 100%);color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:24px 30px;align-items:center;box-shadow:0 18px 44px rgba(14,86,97,.28);overflow:hidden;isolation:isolate}
+.booking-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 300px at 92% -10%, rgba(255,255,255,.2), transparent 62%)}
+.booking-k{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;letter-spacing:.06em;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);padding:6px 12px;border-radius:999px}
+.booking-k .icon{width:16px;height:16px}
+.booking-card h3{margin-top:12px;font-size:29px;font-weight:850;letter-spacing:-.025em;line-height:1.25;color:#fff}
+.booking-sub{margin-top:8px;font-size:17px;font-weight:700;line-height:1.55;color:#f2fbfc}
+.booking-note{margin-top:8px;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.84)}
+.booking-cta{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:252px}
+.booking-cta .btn{justify-content:center}
+.booking-cta .btn-amber{font-weight:850}
+
 /* ---------- Scubaholic ---------- */
 .scuba{background:#fff}
 .scuba-about-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:36px;align-items:center}
@@ -832,6 +844,9 @@ body.modal-open{overflow:hidden}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .reserve-card{grid-template-columns:1fr}
+  .booking-card{grid-template-columns:1fr;gap:20px;padding:26px 24px}
+  .booking-cta{flex-direction:row;flex-wrap:wrap;min-width:0}
+  .booking-cta .btn{flex:1 1 200px}
   .footer-top{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-top .footer-about{grid-column:1/-1}
 }
@@ -960,6 +975,12 @@ body.modal-open{overflow:hidden}
   .notice-box{padding:20px 18px}
   .reserve-card{padding:26px 20px}
   .reserve-card h3{font-size:22px}
+  .booking-card{padding:22px 18px;border-radius:22px;gap:18px}
+  .booking-card h3{font-size:24px}
+  .booking-sub{font-size:15px}
+  .booking-note{font-size:13.5px}
+  .booking-cta{flex-direction:column}
+  .booking-cta .btn{flex:none;width:100%;padding:16px 18px;font-size:16.5px}
   .reserve-hints{padding:18px}
   .scuba-pillar{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:18px 16px}
   .scuba-pillar .ic{width:44px;height:44px;border-radius:13px}
@@ -1637,6 +1658,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
       <a href="#aquatika-active">동적 수중운동·재활</a>
       <a href="#aquatika-steps">3단계 성장 프로그램</a>
       <a href="#aquatika-programs">교육 프로그램</a>
+      <a href="#aquatika-booking">실시간 예약</a>
       <a href="#aquatika-safety">시설·안전 안내</a>
       <a href="#aquatika-reserve">예약·상담 신청</a>
     </nav>
@@ -1965,6 +1987,20 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
         <p>수업 전·후 컨디션과 수행도를 기록합니다. 기록 기반 점검으로 과제·난이도를 조정합니다.</p>
       </article>
     </div>
+
+    <!-- Real-time booking (v5) -->
+    <aside class="booking-card" id="aquatika-booking" aria-labelledby="aquatika-booking-title">
+      <div class="booking-copy">
+        <span class="booking-k"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>스포츠바우처 수중운동 교실</span>
+        <h3 id="aquatika-booking-title">수중운동 실시간 예약</h3>
+        <p class="booking-sub">스포츠강좌이용권 · 장애인스포츠강좌이용권 회원 전용 (1:1 단독 / 1:3 소그룹)</p>
+        <p class="booking-note">사전 등록 회원 전용 · 처음 오신 분은 링크에서 회원 등록 후 바로 예약하실 수 있어요.</p>
+      </div>
+      <div class="booking-cta">
+        <a class="btn btn-amber btn-lg" href="https://myounguk.github.io/aqua/" target="_blank" rel="noopener noreferrer">실시간 예약하기 →</a>
+        <a class="btn btn-outline-light btn-lg" href="https://pf.kakao.com/_PxlExan/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>카톡 상담하기</a>
+      </div>
+    </aside>
 
     <div class="block-title">
       <h3>진행 방식</h3>
@@ -3094,7 +3130,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
     '.mv-card', '.pillar-card', '.tl-item', '.team-card', '.voucher-card',
     '.quote-card', '.feature-mini', '.photo-card', '.facility-specs > li', '.facility-card',
     '.video-showcase', '.active-card', '.step', '.prog-card', '.flow > li',
-    '.notice-box', '.reserve-card',
+    '.notice-box', '.reserve-card', '.booking-card',
     '.scuba-photo', '.scuba-pillar', '.trust-card', '.service-item',
     '.padi-intro > div', '.padi-stats > li', '.step-card', '.spec-card',
     '.tour-card', '.gear-item', '.gear-box', '.tool-card', '.scuba-contact',
