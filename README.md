@@ -3,7 +3,9 @@
 기존 닷홈 사이트(`https://sportslab.dothome.co.kr`)의 메뉴와 실제 내용을 승계하고, `downloads/aquatika-brand-landing`의
 디자인 톤(오프화이트 `#f7f3ec` · 딥 오션 네이비 `#0f2d46` · 제주 아쿠아 틸 `#1d8a99` · 샌드 앰버 `#d99b43`)과
 Pretendard Variable 자체 서브셋 폰트를 계승한 **단일 정적 페이지**입니다.
-프레임워크·외부 CDN·외부 스크립트 없이 이 폴더만 그대로 올리면 동작합니다(GitHub Pages 등). 실제 저장소 생성·푸시는 하지 않았습니다.
+프레임워크·외부 CDN·외부 스크립트 없이 이 폴더만 그대로 올리면 동작합니다.
+
+**배포 위치**: https://myounguk.github.io/sportslab-official/ (GitHub 공개 저장소 `myounguk/sportslab-official`, `main` 브랜치 루트, GitHub Pages). 커스텀 도메인 `sports-lab.kr` DNS는 아직 연결하지 않았습니다.
 
 ## 구성
 
@@ -87,6 +89,12 @@ sportslab-official/
 - 기존 사이트의 `로그인·회원가입`은 닷홈 회원 기능이라 정적 페이지에서는 제외했습니다. 예약·상담은 카카오톡·전화·문자·문구 복사로 받습니다.
 - `sports-lab.kr`은 현재 기존 닷홈으로 넘어가는 상태입니다. GitHub Pages 새 저장소에 올린 뒤 도메인을 연결하면 `canonical`·`og:url`·`og:image`가 바로 맞게 동작합니다.
 - `program-child.jpg`·`program-adult.jpg`는 600×400 원본이라 큰 화면 카드 폭에는 충분하지만, 더 선명한 원본이 있으면 교체를 권장합니다.
+
+## 실사이트 검증 기록 (2026-12-24, GitHub Pages, Playwright Chromium)
+- URL: https://myounguk.github.io/sportslab-official/ · Pages `built`(커밋 `21f7741`) · HTTPS 강제
+- **PC 1280×800 · iPhone 390×844(문서폭 390, DPR 3)**: HTTP 200 · 이미지 25/25 로딩 · `Pretendard Variable` loaded · 콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0 · 가로 넘침 0(`scrollWidth == innerWidth`)
+- **영상 4개**: `videos/aquatika-motion.mp4` · `aquatika-current.mp4` · `scuba-pool.mp4` · `scuba-ocean.mp4` 모두 HTTP 206(부분 요청 지원) · `<video>` `readyState 4` · `videoWidth 1280` · `videoHeight 720`
+- 원본 파일 `index.html` 과 배포본 SHA-256 일치(`c1c5aa91…`)
 
 ## 검증 기록 (2026-12-24, Playwright Chromium, file:// 로드)
 - **v3 (공식 로고 3종 · 모션 · 영상 4개 · 민간자격/SAMPLE 인증서 반영 후) — PC 1280×800 · 태블릿 820×1000 · iPhone 390×844**
