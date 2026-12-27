@@ -109,7 +109,7 @@
   --font:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 18px);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 18px);-webkit-text-size-adjust:100%;overflow-x:clip}
 body{
   margin:0;
   font-family:var(--font);
@@ -119,7 +119,8 @@ body{
   line-height:1.65;
   letter-spacing:-.01em;
   word-break:keep-all;
-  overflow-x:hidden;
+  overflow-wrap:anywhere;
+  overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
 img{max-width:100%;display:block}
@@ -276,6 +277,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .fact-list{margin-top:22px;display:grid;gap:10px}
 .fact-list li{display:flex;gap:12px;align-items:flex-start;background:var(--paper-3);border:1px solid var(--line-soft);border-radius:16px;padding:15px 17px;font-size:15px;color:var(--muted);line-height:1.62}
 .fact-list li .icon{color:var(--teal);margin-top:2px}
+.fact-list li > div{min-width:0;flex:1 1 auto}
 .fact-list strong{display:block;color:var(--navy);font-weight:800;font-size:16px;margin-bottom:2px}
 .director-card{background:var(--navy);color:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);position:relative}
 .director-card .dc-photo{position:relative}
@@ -757,7 +759,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ---------- Footer ---------- */
 .site-footer{background:var(--navy-2);color:#c3d3de;padding:56px 0 30px}
-.footer-top{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:30px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:30px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
 .footer-brand{display:flex;align-items:center;gap:12px}
 .footer-logos{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;padding-bottom:26px;margin-bottom:32px;border-bottom:1px solid rgba(255,255,255,.1)}
 .fl-item{display:inline-flex;align-items:center;gap:13px;min-width:0}
@@ -789,7 +791,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .modal-desc{margin-top:10px;font-size:15.5px;line-height:1.65;color:var(--muted)}
 .modal-phone{display:block;margin-top:20px;font-size:34px;font-weight:850;letter-spacing:-.01em;color:var(--navy);line-height:1.1}
 .modal-phone:hover{color:var(--teal-dark)}
-.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.modal-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
 .modal-actions .btn{padding:15px 12px;font-size:16.5px}
 .modal-kakao{margin-top:10px;width:100%}
 .copy-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:14px;border:1px dashed rgba(15,45,70,.32);background:#fff;font-size:15px;font-weight:700;color:var(--navy)}
@@ -815,32 +817,33 @@ body.modal-open{overflow:hidden}
 @media (max-width:1080px){
   .hero-grid{gap:38px}
   .hero-badges{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .company-grid{grid-template-columns:1fr}
+  .company-grid{grid-template-columns:minmax(0,1fr)}
+  .company-copy{min-width:0}
   .director-card{max-width:640px}
-  .mv-grid{grid-template-columns:1fr;gap:16px}
-  .pillar-grid{grid-template-columns:1fr}
+  .mv-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .pillar-grid{grid-template-columns:minmax(0,1fr)}
   .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .team-card:last-child:nth-child(odd){grid-column:1/-1}
-  .voucher-grid{grid-template-columns:1fr}
-  .aqua-about-grid{grid-template-columns:1fr}
-  .active-grid{grid-template-columns:1fr}
-  .scuba-about-grid{grid-template-columns:1fr}
+  .voucher-grid{grid-template-columns:minmax(0,1fr)}
+  .aqua-about-grid{grid-template-columns:minmax(0,1fr)}
+  .active-grid{grid-template-columns:minmax(0,1fr)}
+  .scuba-about-grid{grid-template-columns:minmax(0,1fr)}
   .scuba-trust{grid-template-columns:repeat(2,minmax(0,1fr))}
   .service-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .padi-intro{grid-template-columns:1fr;gap:18px}
+  .padi-intro{grid-template-columns:minmax(0,1fr);gap:18px}
   .padi-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .roadmap{grid-template-columns:1fr;gap:38px}
+  .roadmap{grid-template-columns:minmax(0,1fr);gap:38px}
   .step-card:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-36px;transform:translateX(-50%) rotate(90deg)}
-  .spec-row{grid-template-columns:1fr}
-  .tour-grid{grid-template-columns:1fr}
-  .tool-grid{grid-template-columns:1fr}
+  .spec-row{grid-template-columns:minmax(0,1fr)}
+  .tour-grid{grid-template-columns:minmax(0,1fr)}
+  .tool-grid{grid-template-columns:minmax(0,1fr)}
   .partner-top{gap:32px}
-  .partner-two-col{grid-template-columns:1fr}
+  .partner-two-col{grid-template-columns:minmax(0,1fr)}
   .facility-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .reserve-card{grid-template-columns:1fr}
+  .reserve-card{grid-template-columns:minmax(0,1fr)}
   .reserve-card .btn-booking{flex:0 1 auto}
   .footer-top{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-top .footer-about{grid-column:1/-1}
@@ -860,7 +863,7 @@ body.modal-open{overflow:hidden}
   .mobile-nav .mobile-cta{margin-top:12px;display:flex;gap:8px}
   .mobile-nav .mobile-cta .btn{flex:1;font-size:15.5px;padding:13px 10px}
   .hero{padding:calc(var(--header-h) + 36px) 0 70px}
-  .hero-grid{grid-template-columns:1fr;gap:42px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:42px}
   .hero-desc{max-width:none}
   .hero-visual{padding:0 4px 10px 0;max-width:640px}
   .hero-chip{left:-6px;bottom:30px}
@@ -870,7 +873,7 @@ body.modal-open{overflow:hidden}
   .section-head{margin-bottom:34px}
   .section-head.with-logo{gap:20px}
   .section-badge{width:98px;height:98px;padding:11px}
-  .bf-grid{grid-template-columns:1fr}
+  .bf-grid{grid-template-columns:minmax(0,1fr)}
   .footer-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;align-items:start}
   .fl-item{flex-direction:column;align-items:center;text-align:center;gap:10px}
   .fl-text strong{font-size:14px}
@@ -881,12 +884,12 @@ body.modal-open{overflow:hidden}
   .facility-card figcaption{padding:14px 14px 16px}
   .facility-card h3{font-size:16.5px}
   .facility-card p{font-size:13.5px}
-  .programs-layout{grid-template-columns:1fr;gap:26px}
+  .programs-layout{grid-template-columns:minmax(0,1fr);gap:26px}
   .programs-photo{position:static;max-width:640px}
-  .partner-top{grid-template-columns:1fr;margin-bottom:44px}
+  .partner-top{grid-template-columns:minmax(0,1fr);margin-bottom:44px}
   .partner-photo{max-width:640px}
-  .dark-grid-3{grid-template-columns:1fr}
-  .contact-grid{grid-template-columns:1fr;gap:36px}
+  .dark-grid-3{grid-template-columns:minmax(0,1fr)}
+  .contact-grid{grid-template-columns:minmax(0,1fr);gap:36px}
   .branch-card{position:static}
   .scuba-contact{align-items:flex-start;flex-direction:column}
   .cta-band{padding:36px 28px}
@@ -942,18 +945,18 @@ body.modal-open{overflow:hidden}
   .dc-body{padding:20px 20px 22px}
   .dc-body h3{font-size:22px}
   .mv-card,.pillar-card,.team-card,.voucher-card{padding:22px 20px}
-  .team-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:minmax(0,1fr)}
   .team-card:last-child:nth-child(odd){grid-column:auto}
   .history-box{padding:22px 18px 4px}
-  .tl-item{grid-template-columns:1fr;gap:6px;padding:0 0 20px 20px}
+  .tl-item{grid-template-columns:minmax(0,1fr);gap:6px;padding:0 0 20px 20px}
   .tl-year{font-size:20px}
   .team-dl > div{grid-template-columns:56px minmax(0,1fr);gap:10px}
-  .feature-inline{grid-template-columns:1fr}
-  .photo-pair{grid-template-columns:1fr}
+  .feature-inline{grid-template-columns:minmax(0,1fr)}
+  .photo-pair{grid-template-columns:minmax(0,1fr)}
   .facility-specs{gap:8px;margin:18px 0 18px}
   .facility-specs li{padding:13px 14px}
   .facility-specs strong{font-size:16px}
-  .facility-gallery{grid-template-columns:1fr}
+  .facility-gallery{grid-template-columns:minmax(0,1fr)}
   .facility-card h3{font-size:19px}
   .facility-card p{font-size:14.5px}
   .active-card{padding:20px 18px;gap:14px}
@@ -961,12 +964,12 @@ body.modal-open{overflow:hidden}
   .active-ic .icon{width:24px;height:24px}
   .active-card h4{font-size:18px}
   .active-card p{font-size:14.5px}
-  .step{grid-template-columns:1fr;gap:16px;padding:22px 20px}
+  .step{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 20px}
   .step-num{width:60px;height:60px;border-radius:18px}
   .step-num strong{font-size:27px}
   .step h3{font-size:24px}
-  .prog-grid{grid-template-columns:1fr;gap:12px}
-  .flow{grid-template-columns:1fr;gap:8px}
+  .prog-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .flow{grid-template-columns:minmax(0,1fr);gap:8px}
   .notice-box{padding:20px 18px}
   .reserve-card{padding:26px 20px}
   .reserve-card h3{font-size:22px}
@@ -977,8 +980,8 @@ body.modal-open{overflow:hidden}
   .reserve-hints{padding:18px}
   .scuba-pillar{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:18px 16px}
   .scuba-pillar .ic{width:44px;height:44px;border-radius:13px}
-  .service-strip{grid-template-columns:1fr}
-  .scuba-trust{grid-template-columns:1fr}
+  .service-strip{grid-template-columns:minmax(0,1fr)}
+  .scuba-trust{grid-template-columns:minmax(0,1fr)}
   .padi-intro{padding:20px 18px;border-left-width:5px;border-radius:20px}
   .padi-intro h4{font-size:20px}
   .padi-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -991,21 +994,21 @@ body.modal-open{overflow:hidden}
   .padi-stats strong{font-size:19px}
   .step-card,.spec-card{padding:18px 16px}
   .course-chip{font-size:13.5px;padding:8px 11px}
-  .tour-grid{grid-template-columns:1fr}
+  .tour-grid{grid-template-columns:minmax(0,1fr)}
   .tour-card{padding:0}
   .tour-body{padding:18px 18px 22px}
-  .gear-grid{grid-template-columns:1fr}
-  .gear-two{grid-template-columns:1fr}
+  .gear-grid{grid-template-columns:minmax(0,1fr)}
+  .gear-two{grid-template-columns:minmax(0,1fr)}
   .tool-bar{padding:18px 16px;border-radius:20px;margin-top:26px}
   .tool-bar-head{align-items:flex-start;flex-direction:column}
   .tool-bar h3{font-size:17px}
-  .tool-grid{grid-template-columns:1fr}
+  .tool-grid{grid-template-columns:minmax(0,1fr)}
   .partner-photo .badge-float{left:8px;bottom:12px}
   .partner-block{margin-top:42px}
   .partner-block-title h3{font-size:22px}
-  .req-list{grid-template-columns:1fr}
+  .req-list{grid-template-columns:minmax(0,1fr)}
   .cost-card,.sim-card{padding:24px 20px}
-  .cost-info-list{grid-template-columns:1fr;gap:10px}
+  .cost-info-list{grid-template-columns:minmax(0,1fr);gap:10px}
   .cost-info-list li{padding:15px 16px}
   .cost-table thead{display:none}
   .cost-table,.cost-table tbody,.cost-table tr,.cost-table td{display:block;width:100%}
@@ -1025,23 +1028,36 @@ body.modal-open{overflow:hidden}
   .partner-foot p{flex:0 0 auto}
   .partner-cta{width:100%}
   .partner-cta .btn{flex:1 1 auto}
-  .water-note{grid-template-columns:1fr;margin-top:-18px}
+  .water-note{grid-template-columns:minmax(0,1fr);margin-top:-18px}
   .water-note-item{padding:18px 18px}
   .water-note-item strong{font-size:17px}
   .water-note-item p{font-size:14.5px}
   .branch-body{padding:22px 20px 24px}
-  .branch-cta{grid-template-columns:1fr}
+  .branch-cta{grid-template-columns:minmax(0,1fr)}
   .faq-q{padding:18px 16px;font-size:16.5px;gap:11px}
   .faq-q .q-mark{width:28px;height:28px;font-size:14px}
   .faq-a-inner{padding:0 18px 20px 55px;font-size:15.5px}
-  .channel-list{grid-template-columns:1fr}
+  .channel-list{grid-template-columns:minmax(0,1fr)}
   .ch-txt strong{white-space:normal}
   .cta-band{padding:30px 22px;border-radius:24px}
   .cta-band .cta-actions{width:100%}
   .cta-band .cta-actions .btn{flex:1 1 auto}
-  .footer-top{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:minmax(0,1fr)}
   .modal-dialog{padding:28px 22px 24px;border-radius:24px}
   .modal-phone{font-size:30px}
+}
+
+@media (max-width:420px){
+  .header-inner{gap:8px}
+  .brand{flex:0 1 auto;gap:8px}
+  .brand-mark{width:36px;height:36px}
+  .brand-text strong{font-size:16px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .brand-text small{font-size:7px;letter-spacing:.04em;margin-top:2px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .header-actions{gap:8px}
+  .header-cta{padding:8px 9px;font-size:12px;gap:4px}
+  .header-cta .icon{width:14px;height:14px}
+  .menu-toggle{width:42px;height:42px;border-radius:12px}
+  .menu-toggle .icon{width:22px;height:22px}
 }
 
 /* ---------- Scroll progress bar (header bottom) ---------- */
@@ -1069,7 +1085,7 @@ body.modal-open{overflow:hidden}
 .vs-caption p strong{display:block;font-size:16.5px;font-weight:850;color:var(--navy);letter-spacing:-.015em;line-height:1.38}
 .vs-caption .vs-cap-sub{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--muted);line-height:1.55}
 @media (max-width:640px){
-  .video-showcase-grid{grid-template-columns:1fr;gap:16px;margin-bottom:38px}
+  .video-showcase-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:38px}
   .video-showcase{border-radius:22px;padding:8px 8px 0;margin-bottom:38px}
   .video-showcase-grid .video-showcase{margin:0}
   .vs-frame{border-radius:16px}
@@ -1119,8 +1135,8 @@ body.modal-open{overflow:hidden}
 .cert-caption strong{font-size:14.5px;font-weight:800;color:var(--navy)}
 .cert-caption span{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--muted-2)}
 @media (max-width:960px){
-  .lic-panel{grid-template-columns:1fr}
-  .cert-grid{grid-template-columns:1fr;gap:18px}
+  .lic-panel{grid-template-columns:minmax(0,1fr)}
+  .cert-grid{grid-template-columns:minmax(0,1fr);gap:18px}
 }
 @media (max-width:640px){
   .lic-panel{padding:16px 14px;border-radius:18px}
@@ -1335,7 +1351,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
           </li>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
-            <div><strong>민간자격 발급기관</strong>수중운동지도사(등록 제2023-000139호)를 비롯해 심리운동지도사·수영지도자·파크골프지도자·장애인직업능력평가사 자격을 발급합니다.</div>
+            <div><strong>민간자격 발급기관</strong>수중운동지도사(등록 제2023-000139호)를 비롯해 심리운동지도사·<wbr>수영지도자·<wbr>파크골프지도자·<wbr>장애인직업능력평가사 자격을 발급합니다.</div>
           </li>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
