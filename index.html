@@ -105,11 +105,12 @@
   --radius-m:18px;
   --radius-l:26px;
   --header-h:78px;
+  --tabs-h:68px;
   --container:1180px;
   --font:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 18px);-webkit-text-size-adjust:100%;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + var(--tabs-h) + 14px);-webkit-text-size-adjust:100%;overflow-x:clip}
 body{
   margin:0;
   font-family:var(--font);
@@ -191,8 +192,35 @@ ul,ol{margin:0;padding:0;list-style:none}
 .menu-toggle[aria-expanded="true"] .icon-close{display:block}
 .mobile-nav{display:none}
 
+/* ---------- Brand tabs (SCUBAHOLIC · AQUATIKA · LAB) ---------- */
+.brand-tabs{position:sticky;top:var(--header-h);z-index:95;margin-top:var(--header-h);background:rgba(247,243,236,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,45,70,.10);box-shadow:0 8px 22px rgba(16,40,60,.07)}
+.brand-tabs .container{padding:0 28px}
+.brand-tabs-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr) minmax(0,1fr);gap:8px;padding:8px 0 9px}
+.brand-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:50px;padding:8px 10px;border-radius:15px;border:1.5px solid rgba(15,45,70,.16);background:#fff;color:var(--navy);font-size:17px;font-weight:850;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;box-shadow:0 2px 8px rgba(16,40,60,.05);transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.brand-tab .bt-em{font-size:1.1em;line-height:1;flex:none}
+.brand-tab .bt-label{min-width:0}
+.brand-tab:hover{border-color:var(--teal);color:var(--teal-deep)}
+.brand-tab[aria-selected="true"]{background:linear-gradient(135deg,#0f2d46 0%,#146b78 100%);color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(15,45,70,.26)}
+.brand-tab:active{transform:translateY(1px)}
+[data-tabpanel][hidden]{display:none!important}
+@keyframes tabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tab-panel.tab-enter{animation:tabIn .25s cubic-bezier(.22,1,.36,1) both}
+@media (max-width:960px){.brand-tabs .container{padding:0 20px}}
+@media (max-width:640px){
+  :root{--tabs-h:66px}
+  .brand-tabs .container{padding:0 16px}
+  .brand-tabs-inner{gap:6px;padding:7px 0 8px}
+  .brand-tab{min-height:50px;padding:8px 6px;border-radius:13px;font-size:clamp(13px,4.1vw,16px);gap:4px}
+}
+@media (max-width:360px){
+  .brand-tabs .container{padding:0 12px}
+  .brand-tabs-inner{gap:5px}
+  .brand-tab{padding:8px 4px;gap:3px}
+}
+@media (prefers-reduced-motion:reduce){.tab-panel.tab-enter{animation:none}}
+
 /* ---------- Hero ---------- */
-.hero{position:relative;padding:calc(var(--header-h) + 60px) 0 84px;overflow:hidden;
+.hero{position:relative;padding:34px 0 84px;overflow:hidden;
   background:
     radial-gradient(1100px 520px at 88% 8%, rgba(29,138,153,.13), transparent 62%),
     radial-gradient(760px 440px at 4% 92%, rgba(217,155,67,.13), transparent 62%),
@@ -410,7 +438,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .chip{font-size:13px;font-weight:700;color:var(--teal-deep);background:var(--teal-mist);border:1px solid rgba(29,138,153,.18);padding:5px 11px;border-radius:999px}
 
 .programs-layout{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:44px;align-items:start}
-.programs-photo{position:sticky;top:calc(var(--header-h) + 26px)}
+.programs-photo{position:sticky;top:calc(var(--header-h) + var(--tabs-h) + 26px)}
 .programs-photo .photo{border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);border:6px solid #fff;background:#fff}
 .programs-photo img{width:100%;height:auto;aspect-ratio:4/3.2;object-fit:cover}
 .photo-caption{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:16px 18px;background:#fff;border-radius:16px;box-shadow:var(--shadow-sm);border:1px solid var(--line-soft);font-size:14.5px;color:var(--muted);line-height:1.55}
@@ -699,7 +727,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* ---------- Map / Contact / FAQ ---------- */
 .map-sec{background:var(--paper)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:44px;align-items:start}
-.branch-card{background:#fff;border:1px solid var(--line-soft);border-radius:28px;overflow:hidden;box-shadow:var(--shadow-md);position:sticky;top:calc(var(--header-h) + 26px)}
+.branch-card{background:#fff;border:1px solid var(--line-soft);border-radius:28px;overflow:hidden;box-shadow:var(--shadow-md);position:sticky;top:calc(var(--header-h) + var(--tabs-h) + 26px)}
 .branch-card .branch-photo{position:relative}
 .branch-card .branch-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .branch-card .branch-photo .pin-tag{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:7px;background:rgba(15,45,70,.9);color:#fff;font-size:13px;font-weight:750;padding:7px 13px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -863,7 +891,7 @@ body.modal-open{overflow:hidden}
   .mobile-nav a .icon{width:18px;height:18px;color:var(--teal)}
   .mobile-nav .mobile-cta{margin-top:12px;display:flex;gap:8px}
   .mobile-nav .mobile-cta .btn{flex:1;font-size:15.5px;padding:13px 10px}
-  .hero{padding:calc(var(--header-h) + 36px) 0 70px}
+  .hero{padding:22px 0 70px}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:42px}
   .hero-desc{max-width:none}
   .hero-visual{padding:0 4px 10px 0;max-width:640px}
@@ -1275,6 +1303,16 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 </header>
 
 <main id="main">
+<!-- ============ BRAND TABS (SCUBAHOLIC · AQUATIKA · LAB) ============ -->
+<nav class="brand-tabs" id="brandTabs" aria-label="브랜드 전환">
+  <div class="container">
+    <div class="brand-tabs-inner" role="tablist" aria-label="스쿠버홀릭 · AQUATIKA · 연구소">
+      <button class="brand-tab is-active" id="tabScuba" type="button" role="tab" aria-selected="true" aria-controls="scubaholic" data-tab="scuba"><span class="bt-em" aria-hidden="true">🤿</span><span class="bt-label">스쿠버홀릭</span></button>
+      <button class="brand-tab" id="tabAqua" type="button" role="tab" aria-selected="false" aria-controls="aquatika partner" data-tab="aqua" tabindex="-1"><span class="bt-em" aria-hidden="true">💧</span><span class="bt-label">AQUATIKA</span></button>
+      <button class="brand-tab" id="tabLab" type="button" role="tab" aria-selected="false" aria-controls="company" data-tab="lab" tabindex="-1"><span class="bt-em" aria-hidden="true">🏛️</span><span class="bt-label">연구소</span></button>
+    </div>
+  </div>
+</nav>
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <div class="container hero-grid">
@@ -1313,7 +1351,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 </section>
 
 <!-- ============ COMPANY ============ -->
-<section class="section company" id="company">
+<section class="section company tab-panel" id="company" data-tabpanel="lab" hidden>
   <div class="container">
     <div class="section-head">
       <span class="section-label">About the Institute</span>
@@ -1671,7 +1709,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 </section>
 
 <!-- ============ AQUATIKA ============ -->
-<section class="section aquatika" id="aquatika">
+<section class="section aquatika tab-panel" id="aquatika" data-tabpanel="aqua" hidden>
   <div class="container">
     <div class="section-head with-logo">
       <div class="section-badge aqua"><img src="images/logo-underwater.png" alt="AQUATIKA · Under Water LAB 공식 로고" width="512" height="512" loading="lazy" decoding="async"></div>
@@ -2087,7 +2125,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 </section>
 
 <!-- ============ SCUBAHOLIC ============ -->
-<section class="section scuba" id="scubaholic">
+<section class="section scuba tab-panel" id="scubaholic" data-tabpanel="scuba">
   <div class="container">
     <div class="section-head with-logo">
       <div class="section-badge scuba"><img src="images/logo-scubaholic.png" alt="SCUBAHOLIC Diving 공식 로고" width="512" height="512" loading="lazy" decoding="async"></div>
@@ -2505,7 +2543,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 </section>
 
 <!-- ============ PARTNER ============ -->
-<section class="section partner" id="partner">
+<section class="section partner tab-panel" id="partner" data-tabpanel="aqua" hidden>
   <div class="container">
     <div class="partner-top">
       <div class="section-head">
@@ -3021,6 +3059,12 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
   window.addEventListener('scroll', function(){
     if(window.scrollY < 140){ navLinks.forEach(function(a){ a.classList.remove('active'); }); }
   }, {passive:true});
+  /* 브랜드 탭 전환 시 상단 내비 활성 표시도 맞춤 */
+  document.addEventListener('sls:tabchange', function(e){
+    var tab = e.detail && e.detail.tab;
+    var tabNav = {scuba:'scubaholic', aqua:'aquatika', lab:'company'};
+    navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-nav') === tabNav[tab]); });
+  });
 
   /* FAQ accordion */
   var faqButtons = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
@@ -3141,6 +3185,167 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 })();
 </script>
 <script>
+/* ---------- Brand tabs: SCUBAHOLIC · AQUATIKA · LAB ---------- */
+(function(){
+  'use strict';
+  var TABS = ['scuba', 'aqua', 'lab'];
+  var tabsBar = document.getElementById('brandTabs');
+  if(!tabsBar) return;
+  var tabButtons = Array.prototype.slice.call(tabsBar.querySelectorAll('.brand-tab[data-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-tabpanel]'));
+  var header = document.getElementById('siteHeader');
+  var reduceQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var current = null;
+  var animTimer = null;
+
+  function isReduced(){ return !!(reduceQ && reduceQ.matches); }
+  function barHeight(){ return (header ? header.offsetHeight : 0) + (tabsBar ? tabsBar.offsetHeight : 0); }
+  function panelsOf(tab){
+    return panels.filter(function(p){ return p.getAttribute('data-tabpanel') === tab; });
+  }
+  function notify(tab, changed){
+    var ev;
+    try { ev = new CustomEvent('sls:tabchange', {detail:{tab: tab, changed: changed}}); }
+    catch(err){
+      ev = document.createEvent('CustomEvent');
+      ev.initCustomEvent('sls:tabchange', false, false, {tab: tab, changed: changed});
+    }
+    document.dispatchEvent(ev);
+  }
+  function activate(tab, opts){
+    opts = opts || {};
+    if(TABS.indexOf(tab) < 0) tab = 'scuba';
+    var changed = tab !== current;
+    current = tab;
+    panels.forEach(function(p){
+      if(p.getAttribute('data-tabpanel') === tab) p.removeAttribute('hidden');
+      else p.setAttribute('hidden', '');
+    });
+    tabButtons.forEach(function(b){
+      var on = b.getAttribute('data-tab') === tab;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+      b.classList.toggle('is-active', on);
+    });
+    var shown = panelsOf(tab);
+    shown.forEach(function(p){
+      p.classList.remove('tab-enter');
+      if(changed && !opts.noAnim){ void p.offsetWidth; p.classList.add('tab-enter'); }
+    });
+    if(animTimer) window.clearTimeout(animTimer);
+    animTimer = window.setTimeout(function(){
+      shown.forEach(function(p){ p.classList.remove('tab-enter'); });
+    }, 320);
+    if(opts.updateHash !== false && window.history && history.replaceState){
+      history.replaceState(null, '', '#' + tab);
+    }
+    notify(tab, changed);
+  }
+  function docTop(el){
+    var top = 0, n = el;
+    while(n){ top += n.offsetTop; n = n.offsetParent; }
+    return top;
+  }
+  function scrollToPanel(tab, smooth){
+    var first = panelsOf(tab)[0];
+    if(!first) return;
+    var y = docTop(first) - barHeight() - 2;
+    window.scrollTo({top: Math.max(0, y), left: 0, behavior: (smooth && !isReduced()) ? 'smooth' : 'auto'});
+  }
+  function scrollToEl(el, smooth){
+    window.requestAnimationFrame(function(){
+      window.requestAnimationFrame(function(){
+        el.scrollIntoView({behavior: (smooth !== false && !isReduced()) ? 'smooth' : 'auto', block: 'start'});
+      });
+    });
+  }
+
+  /* Tab click */
+  tabButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var tab = btn.getAttribute('data-tab');
+      activate(tab, {});
+      scrollToPanel(tab, true);
+    });
+  });
+
+  /* Keyboard: arrows / Home / End */
+  tabsBar.addEventListener('keydown', function(e){
+    var key = e.key;
+    if(key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'Home' && key !== 'End') return;
+    var idx = TABS.indexOf(current);
+    var next = idx;
+    if(key === 'ArrowRight') next = (idx + 1) % TABS.length;
+    else if(key === 'ArrowLeft') next = (idx + TABS.length - 1) % TABS.length;
+    else if(key === 'Home') next = 0;
+    else if(key === 'End') next = TABS.length - 1;
+    e.preventDefault();
+    var tab = TABS[next];
+    activate(tab, {});
+    scrollToPanel(tab, true);
+    tabButtons.forEach(function(b){ if(b.getAttribute('data-tab') === tab) b.focus(); });
+  });
+
+  /* Anchor links: auto-activate the target's tab before scrolling */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.charAt(0) !== '#' || href.length < 2) return;
+    var id = href.slice(1);
+    try { id = decodeURIComponent(id); } catch(err){}
+    if(id === 'main' || id === 'top') return;
+    if(TABS.indexOf(id) > -1){
+      e.preventDefault();
+      activate(id, {});
+      scrollToPanel(id, true);
+      return;
+    }
+    var el = document.getElementById(id);
+    if(!el) return;
+    var panel = el.closest ? el.closest('[data-tabpanel]') : null;
+    if(!panel) return;
+    var tab = panel.getAttribute('data-tabpanel');
+    if(tab !== current){
+      e.preventDefault();
+      activate(tab, {updateHash: false});
+      if(window.history && history.replaceState) history.replaceState(null, '', '#' + id);
+      scrollToEl(el, true);
+    }
+  });
+
+  /* Initial load + hash change (#scuba / #aqua / #lab or any section anchor) */
+  function syncFromHash(initial){
+    var raw = (window.location.hash || '').replace('#', '');
+    if(!raw){
+      if(initial) activate('scuba', {updateHash: false});
+      return false;
+    }
+    if(TABS.indexOf(raw) > -1){
+      var prev = current;
+      activate(raw, {noAnim: initial, updateHash: false});
+      if(initial || prev !== raw) scrollToPanel(raw, !initial);
+      return true;
+    }
+    var el = document.getElementById(raw);
+    if(el){
+      var panel = el.closest ? el.closest('[data-tabpanel]') : null;
+      if(panel){
+        var tab = panel.getAttribute('data-tabpanel');
+        var prevTab = current;
+        activate(tab, {noAnim: initial, updateHash: false});
+        if(initial || prevTab !== tab) scrollToEl(el, !initial);
+        return true;
+      }
+    }
+    if(initial) activate('scuba', {updateHash: false});
+    return false;
+  }
+  syncFromHash(true);
+  window.addEventListener('hashchange', function(){ syncFromHash(false); });
+})();
+</script>
+<script>
 (function(){
   'use strict';
   var root = document.documentElement;
@@ -3251,6 +3456,32 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
     });
   }
 
+  /* ---------- 탭 전환 직후: 보이는 탭 안 화면에 들어온 .reveal 즉시 노출(투명 갇힘 방지) ---------- */
+  document.addEventListener('sls:tabchange', function(e){
+    var tab = e.detail && e.detail.tab;
+    if(!tab) return;
+    /* 숨은 탭의 영상은 재생 중지(보이지 않는 곳에서 돌지 않게) */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tabpanel][hidden] video'), function(v){
+      try { if(!v.paused) v.pause(); } catch(err){}
+    });
+    function revealNow(){
+      var vh = window.innerHeight || root.clientHeight;
+      var list = document.querySelectorAll('[data-tabpanel="' + tab + '"] .reveal');
+      Array.prototype.forEach.call(list, function(el){
+        if(el.classList.contains('is-visible')) return;
+        var r = el.getBoundingClientRect();
+        if(r.width > 0 && r.height > 0 && r.top < vh && r.bottom > 0){
+          el.classList.add('is-visible', 'reveal-done');
+        }
+      });
+    }
+    if(window.requestAnimationFrame){ window.requestAnimationFrame(function(){ window.requestAnimationFrame(revealNow); }); }
+    else revealNow();
+    window.setTimeout(revealNow, 140);
+    window.setTimeout(revealNow, 430);
+    window.setTimeout(revealNow, 860);
+  });
+
   /* ---------- PADI 핵심 숫자 카운트업 (뷰포트 진입 시 1회) ---------- */
   var counterData = [];
   Array.prototype.forEach.call(document.querySelectorAll('.padi-stats strong'), function(el){
@@ -3309,6 +3540,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
     }
     function tryPlay(force){
       if((!force && isReduced()) || userPaused) return;
+      if(video.closest && video.closest('[data-tabpanel][hidden]')) return;
       var pr = video.play();
       if(pr && typeof pr.catch === 'function') pr.catch(function(){ syncVideoUI(); });
     }
@@ -3316,6 +3548,12 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
       userPaused = true;
       video.removeAttribute('autoplay');
       video.pause();
+    }
+    /* 숨긴 브랜드 탭 안 영상은 자동재생하지 않음(탭을 열고 화면에 들어오면 재생) */
+    var inHiddenTab = !!(video.closest && video.closest('[data-tabpanel][hidden]'));
+    if(inHiddenTab){
+      video.removeAttribute('autoplay');
+      try { video.pause(); } catch(err){}
     }
     video.addEventListener('play', syncVideoUI);
     video.addEventListener('pause', syncVideoUI);

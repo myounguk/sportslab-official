@@ -58,6 +58,7 @@ sportslab-official/
 ## 페이지 구성 (메뉴 100% 승계)
 
 - **고정 헤더**: 공식 로고 `logo-sportslab.png` + `스포츠산업연구소` 워드마크(서브 `SPORTS LAB · SCUBAHOLIC JEJU`) · `연구소 소개` · `AQUATIKA` · `스쿠버홀릭` · `파트너 모집` · `찾아오는 길` · `카톡 상담` 버튼 · 모바일 햄버거 메뉴 · 헤더 하단 3px 스크롤 진행 바
+- **브랜드 탭 바(고정 `nav.brand-tabs#brandTabs`)**: 헤더 아래 sticky로 붙는 큰 3개 탭 — `🤿 스쿠버홀릭`(기본) · `💧 AQUATIKA` · `🏛️ 연구소`. 누른 탭의 구역만 표시하고 나머지는 `hidden`(DOM 유지), 히어로·찾아오는 길/문의(`#map`)·푸터는 공통. URL 해시 `#scuba` · `#aqua` · `#lab` 연동.
 - **Hero**: `물속에서 찾는 새로운 삶의 가능성, 스포츠산업연구소` + `dome-exterior.jpg` + 신뢰 배지 4개(`25℃ 돔형 히팅풀` · `수중 조류발생기` · `스포츠바우처 가맹` · `민간자격 발급기관`) + CTA(`카카오톡 상담하기`, `프로그램 둘러보기`)
 - **연구소 소개 `#company`**
   - **브랜드 패밀리 3종 스트립(BRAND FAMILY)**: `스포츠산업연구소`(Sports Industry Lab · 본원·연구·민간자격) / `AQUATIKA · Under Water LAB`(수중운동·발달장애·수중재활) / `SCUBAHOLIC Diving`(PADI 교육·투어·제주점) — 각 카드 클릭 시 `#company` / `#aquatika` / `#scubaholic`으로 이동
@@ -114,6 +115,14 @@ sportslab-official/
   - C `real-dome-night.jpg` ← `IMG_7040` (조명 아래 맑고 푸른 수조와 반짝이는 아치 천장, y0=700) — “조명 아래 맑은 수조”
 - `#map` 찾아오는 길 지점 카드 사진(`real-dome-pool.jpg`)도 새 사진으로 자동 교체. 예전 상담·대기 라운지 사진(`real-lounge.jpg`)은 파일만 보관(현재 페이지 미사용).
 - 생성 스크립트: `work/sportslab-official-source/make_pool_photos.py` (원본 `attachments/2026-12-24/`는 사이트 폴더에 복사하지 않음).
+
+### 큰 3개 브랜드 탭 전환 (2026-12-29)
+- 상단 고정(sticky) 탭 바 `nav.brand-tabs#brandTabs` — 헤더 바로 아래(`top:var(--header-h)`, `margin-top:var(--header-h)`, `z-index:95`)에 `🤿 스쿠버홀릭`(기본) · `💧 AQUATIKA` · `🏛️ 연구소` 3개 큰 버튼(`min-height:50px`, 활성 탭은 네이비→틸 그라디언트 + 흰 글씨 고대비, 비활성은 흰 바탕). 열 비율 1.15 : 1.35 : 1(글자 길이에 맞춤), 글자 PC 17px · ≤640px `clamp(13px,4.1vw,16px)`, ≤360px 컨테이너 좌우 12px·간격 5px. 탭 바 높이 PC 68px(`--tabs-h:68px`) · 모바일 66px.
+- 탭↔구역: `scuba` → `section#scubaholic` / `aqua` → `section#aquatika` + `section#partner` / `lab` → `section#company`. 공통 구역: `#top`(히어로) · `#map`(찾아오는 길·연락처) · 푸터. 비활성 구역은 DOM에서 지우지 않고 `hidden` 속성만 토글(`[data-tabpanel][hidden]{display:none!important}`) → 검색엔진은 모든 section을 HTML에서 그대로 읽음.
+- URL 해시 `#scuba`(기본) · `#aqua` · `#lab`: 탭 클릭 시 `history.replaceState`로 주소만 갱신, `https://sports-lab.kr/#aqua`로 열면 AQUATIKA 탭이 바로 활성화된 채 해당 구역 상단으로 이동. `hashchange`(뒤로가기·주소 수정)도 반영.
+- 기존 내부 앵커(상단 nav·모바일 메뉴·푸터·본문 링크) 클릭 시 목표가 속한 탭을 먼저 활성화하고 스크롤. `scroll-padding-top:calc(var(--header-h) + var(--tabs-h) + 14px)`으로 목표가 고정 바 바로 아래에 안착. 탭 클릭·키보드(← → / Home / End) 전환 시 활성 구역 상단으로 스크롤.
+- 전환 애니메이션 `@keyframes tabIn`(opacity 0→1 · translateY 12px→0, 0.25s, `prefers-reduced-motion: reduce`에서 끔). 전환 직후 `.reveal` 투명 갇힘 방지 — `sls:tabchange` 이벤트로 화면에 들어온 `.reveal` 즉시 노출(더블 rAF + 140/430/860ms 재확인). 숨은 탭 영상은 자동재생하지 않고 `pause()`(탭을 열어 화면에 들어오면 기존 IntersectionObserver가 재생).
+- 히어로 `padding-top`은 탭 바가 헤더 아래 자리를 차지해 34px(≤960px 22px)로 조정, sticky 카드(`.programs-photo`·`.branch-card`)의 top도 `--tabs-h`만큼 내림.
 
 ### 대표영상 · 해외 투어 숏폼 · 중복 영상 정리 (2026-12-29)
 - **스쿠버홀릭 대표영상**: `attachments/2026-12-29/dp_color_video_1766802447-30ebaf48b45a4d9b9d1283901158e3be.mp4`(1280×720, 24fps, 13.62초, 5,224,817바이트, H.264 3.0Mbps + AAC 64kbps — 정어리 떼·하트 포즈·`SCUBA HOLIC` 워터마크) → `videos/scuba-sardine.mp4`(1280×720 H.264 High@3.1 `yuv420p`, 13.64초, **3,693,863바이트**, 2.17Mbps, 오디오 제거 `-an`(자동재생 무음), `-movflags +faststart`). 인코딩 `ffmpeg -an -c:v libx264 -preset slow -crf 27 -profile:v high -level 3.1 -pix_fmt yuv420p -movflags +faststart`(CRF 24=5.06MB · 26=4.13MB · 27=3.69MB 중 선택).
