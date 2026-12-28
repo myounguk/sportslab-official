@@ -1178,8 +1178,8 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 .drop-cursor.is-hover i{transform:scale(1.45);border-color:rgba(29,138,153,.82);background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.58),rgba(29,138,153,.17) 64%,rgba(29,138,153,.05) 78%);box-shadow:0 6px 20px rgba(29,138,153,.22)}
 .drop-cursor.is-down i{transform:scale(.82)}
 .drop-cursor.is-hover.is-down i{transform:scale(1.18)}
-.drop-ripple{position:absolute;left:0;top:0;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:1.5px solid rgba(29,138,153,.5);box-shadow:0 0 0 7px rgba(29,138,153,.06),inset 0 0 12px rgba(29,138,153,.08);opacity:.65;transform:scale(.12);animation:dropRipple .55s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes dropRipple{from{opacity:.65;transform:scale(.12)}to{opacity:0;transform:scale(1)}}
+.drop-ripple{position:absolute;left:0;top:0;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:1.5px solid rgba(29,138,153,.5);box-shadow:0 0 0 7px rgba(29,138,153,.06),inset 0 0 12px rgba(29,138,153,.08);opacity:0;transform:scale(.12);animation:dropRipple .55s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes dropRipple{0%{opacity:.62;transform:scale(.12)}55%{opacity:.34}100%{opacity:0;transform:scale(1)}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
