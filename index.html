@@ -807,6 +807,22 @@ ul,ol{margin:0;padding:0;list-style:none}
 .footer-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .footer-bottom{padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#7d95a5;line-height:1.7}
 .footer-bottom p{max-width:640px}
+/* 모바일 푸터 정리(≤768px): 긴 사이트맵 목록 대신 상호 + 전화·카톡·찾아오는 길 버튼 + 카피라이트만 */
+.footer-mobile{display:none}
+@media (max-width:768px){
+  .site-footer{padding:36px 0 26px}
+  .site-footer .footer-logos,
+  .site-footer .footer-top{display:none}
+  .footer-mobile{display:block}
+  .fm-brand strong{display:block;font-size:19px;font-weight:850;letter-spacing:.02em;color:#fff;line-height:1.15}
+  .fm-brand span{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.06em;color:#8fa8b7}
+  .fm-meta{margin-top:10px;font-size:13.5px;line-height:1.6;color:#9bb1c0}
+  .fm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .fm-actions .btn{flex:1 1 auto;padding:13px 12px;font-size:15px;gap:6px}
+  .fm-actions .btn .icon{width:17px;height:17px}
+  .site-footer .footer-bottom{padding-top:20px;margin-top:22px;border-top:1px solid rgba(255,255,255,.1);flex-direction:column;gap:6px;font-size:12.5px;line-height:1.65}
+  .site-footer .footer-bottom p{max-width:none}
+}
 
 /* ---------- Modal ---------- */
 .modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -1129,6 +1145,11 @@ body.modal-open{overflow:hidden}
   .vs-caption p strong{font-size:15.5px}
   .vs-caption .vs-cap-sub{font-size:13.5px}
 }
+/* 정어리 떼 대표영상: 우하단 SCUBA HOLIC 워터마크를 가리지 않도록 일시정지(||) 버튼을 좌측 하단으로 이동 */
+.scuba-hero-video .vs-toggle{right:auto;left:16px;bottom:16px}
+@media (max-width:640px){
+  .scuba-hero-video .vs-toggle{right:auto;left:10px;bottom:10px}
+}
 
 /* ---------- Private qualification credentials (PQI) ---------- */
 .lic-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:center;background:var(--paper-3);border:1px solid var(--line-soft);border-radius:22px;padding:20px 22px;margin-bottom:24px}
@@ -1309,7 +1330,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
     <div class="brand-tabs-inner" role="tablist" aria-label="스쿠버홀릭 · AQUATIKA · 연구소">
       <button class="brand-tab is-active" id="tabScuba" type="button" role="tab" aria-selected="true" aria-controls="scubaholic" data-tab="scuba"><span class="bt-em" aria-hidden="true">🤿</span><span class="bt-label">스쿠버홀릭</span></button>
       <button class="brand-tab" id="tabAqua" type="button" role="tab" aria-selected="false" aria-controls="aquatika partner" data-tab="aqua" tabindex="-1"><span class="bt-em" aria-hidden="true">💧</span><span class="bt-label">AQUATIKA</span></button>
-      <button class="brand-tab" id="tabLab" type="button" role="tab" aria-selected="false" aria-controls="company" data-tab="lab" tabindex="-1"><span class="bt-em" aria-hidden="true">🏛️</span><span class="bt-label">연구소</span></button>
+      <button class="brand-tab" id="tabLab" type="button" role="tab" aria-selected="false" aria-controls="company map" data-tab="lab" tabindex="-1"><span class="bt-em" aria-hidden="true">🏛️</span><span class="bt-label">연구소</span></button>
     </div>
   </div>
 </nav>
@@ -2666,8 +2687,8 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
   </div>
 </section>
 
-<!-- ============ MAP / CONTACT ============ -->
-<section class="section map-sec" id="map">
+<!-- ============ MAP / CONTACT (연구소 탭 전용) ============ -->
+<section class="section map-sec tab-panel" id="map" data-tabpanel="lab" hidden>
   <div class="container">
     <div class="section-head">
       <span class="section-label">Visit &amp; Contact</span>
@@ -2880,6 +2901,19 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
   <div class="container">
+    <!-- 모바일 전용 간결 푸터(≤768px): 상호 + 전화·카톡·찾아오는 길 버튼 -->
+    <div class="footer-mobile">
+      <div class="fm-brand">
+        <strong>스포츠산업연구소</strong>
+        <span>SPORTS LAB · SCUBAHOLIC JEJU</span>
+      </div>
+      <p class="fm-meta">제주 서귀포시 막숙포로 42-4 1층 · 대표 이명욱 (PADI #491930)</p>
+      <div class="fm-actions">
+        <a class="btn btn-primary" href="tel:010-2103-0966"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>전화</a>
+        <a class="btn btn-amber" href="https://pf.kakao.com/_PxlExan/chat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>카톡</a>
+        <a class="btn btn-outline-light" href="#map"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>찾아오는 길</a>
+      </div>
+    </div>
     <div class="footer-logos" aria-label="스포츠산업연구소 브랜드 패밀리">
       <a class="fl-item" href="#company">
         <span class="fl-badge"><img src="images/logo-sportslab.png" alt="Sports Industry Lab 스포츠산업연구소 공식 로고" width="512" height="512" loading="lazy" decoding="async"></span>
@@ -3253,11 +3287,16 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
     window.scrollTo({top: Math.max(0, y), left: 0, behavior: (smooth && !isReduced()) ? 'smooth' : 'auto'});
   }
   function scrollToEl(el, smooth){
-    window.requestAnimationFrame(function(){
+    function go(){
       window.requestAnimationFrame(function(){
-        el.scrollIntoView({behavior: (smooth !== false && !isReduced()) ? 'smooth' : 'auto', block: 'start'});
+        window.requestAnimationFrame(function(){
+          el.scrollIntoView({behavior: (smooth !== false && !isReduced()) ? 'smooth' : 'auto', block: 'start'});
+        });
       });
-    });
+    }
+    /* 탭 진입 애니메이션(translateY 12px)이 끝난 뒤 스크롤해야 목표 섹션이 탭 바 아래 정확히 안착 */
+    if(el.closest && el.closest('.tab-enter')) window.setTimeout(go, 280);
+    else go();
   }
 
   /* Tab click */
