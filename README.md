@@ -15,7 +15,7 @@ sportslab-official/
 ├── robots.txt                  # Sitemap: https://sports-lab.kr/sitemap.xml
 ├── sitemap.xml                 # https://sports-lab.kr/ (lastmod 2026-12-24)
 ├── fonts/
-│   └── PretendardVariable.woff2   # 페이지에 등장하는 모든 문자 + ASCII·기호 서브셋(655자, 약 130KB, OFL)
+│   └── PretendardVariable.woff2   # 페이지에 등장하는 모든 문자 + ASCII·기호 서브셋(662자, 약 131KB, OFL)
 ├── images/
 │   ├── logo-sportslab.png      # 공식 로고 ① 스포츠산업연구소(Sports Industry Lab) — 512×512, 투명 PNG
 │   ├── logo-underwater.png     # 공식 로고 ② AQUATIKA · Under Water LAB — 512×512, 투명 PNG(물개 몸통 흰색 유지)
@@ -28,6 +28,8 @@ sportslab-official/
 │   ├── current-video-poster.jpg   # 수중 조류발생기 영상 포스터 (1280×720)
 │   ├── scuba-pool-video-poster.jpg # 수영장(제한수역) 스쿠버 교육 포스터 (1280×720)
 │   ├── scuba-video-poster.jpg     # 제주 바다(개방수역) 스쿠버 교육 포스터 (1280×720)
+│   ├── scuba-sardine-video-poster.jpg # 스쿠버홀릭 대표영상(정어리 떼·하트 포즈) 포스터 (1280×720, 13.6초 영상의 4.6초 장면)
+│   ├── tour-global-short-poster.jpg # 해외 투어 숏폼(리조트 풀장 도미노 점프) 세로 포스터 (720×1280)
 │   ├── dome-exterior.jpg       # 서귀포 본점 야외 아치형 돔 풀 3D 도면 외관 (1200×960) — 히어로·3D 갤러리
 │   ├── dome-cutaway.jpg        # 지붕을 연 컷어웨이 3D 도면 (1200×960)
 │   ├── dome-inside.jpg         # 수조 내부·입수 사다리·수중 조류발생기 3D 도면 (1200×960)
@@ -47,7 +49,9 @@ sportslab-official/
 │   ├── aquatika-motion.mp4     # AQUATIKA 동적 수중운동 쇼케이스 (1280×720, 9.0초, 무음 루프)
 │   ├── aquatika-current.mp4    # 수중 조류발생기 트레이닝 쇼케이스 (1280×720, 13.9초, 무음 루프)
 │   ├── scuba-pool.mp4          # 수영장(제한수역) 스쿠버 교육 쇼케이스 (1280×720, 9.9초, 무음 루프)
-│   └── scuba-ocean.mp4         # 제주 바다(개방수역) 스쿠버 교육 쇼케이스 (1280×720, 12.1초, 무음 루프)
+│   ├── scuba-ocean.mp4         # 제주 바다(개방수역) 스쿠버 교육 쇼케이스 (1280×720, 12.1초, 무음 루프)
+│   ├── scuba-sardine.mp4       # 스쿠버홀릭 대표영상 — 정어리 떼 한가운데 하트 포즈 (1280×720, 13.6초, 무음 루프, 3.69MB)
+│   └── tour-global-short.mp4   # 해외 투어 숏폼 — 리조트 풀장 도미노 점프 (720×1280 세로 9:16, 10.4초, 무음 루프, 3.26MB)
 └── README.md
 ```
 
@@ -60,7 +64,7 @@ sportslab-official/
   - 소개 · 팩트 4 · 대표 카드(이명욱, PADI #491930 · 연구·활동 포함) · 미션·비전·핵심가치 · 두 센터 · 회사 연혁(2019~2026) · 강사 소개(`이명욱 대표 직강` 안내 + JIHYO HYEON, 김종윤 2장) · 스포츠강좌이용권 2종
   - **민간자격 발급기관(PQI)**: 수중운동지도사 — `제2023-000139호` / 심리운동지도사 — `제2024-000051호` + 각주(`자격기본법` 제17조, 한국직업능력연구원 정식 등록, 국가공인자격 아님) + **인증서·e-card 예시(SAMPLE) 카드 2장**(원본 사진·이름·생년월일·발급번호·직인 미사용, HTML/CSS 목업 + 대각선 `SAMPLE` 워터마크)
 - **AQUATIKA `#aquatika`**: 공식 로고 원형 배지 + 섹션 헤드 → 상단 서브 링크 8개(… `교육 프로그램` · `실시간 예약` · `시설·안전 안내` · `예약·상담 신청`) → **2열 영상 쇼케이스**(`AQUATIKA 동적 수중운동` / `수중 조류발생기 트레이닝`, 모바일 1열, 재생·일시정지 토글) → 수중운동 소개 · 실제 시설(핵심 특징 4 + 3D 갤러리 3 + 실제 사진 3) · 동적 수중운동·재활 4카드 · 영유아·아동 3단계 · 교육 프로그램 6종 → 진행 4단계 · 시설·안전 안내 → **`예약 · 상담 신청` 통합 카드 `#aquatika-booking`**(카드 1개: 배지 `스포츠강좌이용권 · 장애인스포츠강좌이용권 회원 전용 (1:1 단독 / 1:3 소그룹)` · 제목 `회당 50분 · 평가–맞춤 설계–기록 기반 피드백으로 안전하게 진행합니다` · 버튼 3개 `실시간 예약하기 →` https://myounguk.github.io/aqua/ 새 탭(앰버 강조) → `카톡 상담하기` → `전화 · 문자 상담 신청`(모달) · 아래 안내 1줄 · `상담 시 알려 주시면 좋은 항목` 칩 19개). 상단 서브 링크 8개(`실시간 예약` → `#aquatika-booking` 통합 카드 직행 · `예약·상담 신청` → `#aquatika-reserve`)
-- **스쿠버홀릭 `#scubaholic`** — 방문자 시선 순서: 공식 로고 원형 배지 + 섹션 헤드 → **2열 영상 쇼케이스**(`수영장(제한수역) 스쿠버 교육` / `제주 바다(개방수역) 스쿠버 교육`, 모바일 1열) → **① 스쿠버홀릭 제주는 어떤 곳인가요?**(Safety First·Expertise·Experience 3카드 · `scuba-pool.jpg` · 신뢰 포인트 4 · 서비스 4) → **② PADI란? 그리고 교육 과정**(PADI·60주년 엠블럼 배지 2종 + `PADI 공식 교육 커리큘럼 · #491930` + PADI 소개 패널 + 통계 4(아이콘·카운트업) + 흐름 화살표 로드맵 + 스페셜티 4종 + 장애인 스킨스쿠버) → **③ 국내·외 투어**(대표 사진 3장: 서귀포 범섬 펀다이빙 · 제주 난파선 투어 · 발리 다이빙) & **장비 렌탈 및 안내** → **④ 「등록·예약 후 바로 쓰는 스쿠버홀릭 도구」** 컴팩트 3칩 → 상담 안내
+- **스쿠버홀릭 `#scubaholic`** — 방문자 시선 순서: 공식 로고 원형 배지 + 섹션 헤드 → 상단 서브 링크 6개 → **대표영상 `#scubaSardineVideo`**(정어리 떼 한가운데 하트 포즈, 16:9 카드 · `자동재생·무한루프·무음·playsinline`, 재생/일시정지 토글 `#scubaSardineVideoToggle`) → **2열 영상 쇼케이스**(`수영장(제한수역) 스쿠버 교육` / `제주 바다(개방수역) 스쿠버 교육`, 모바일 1열) → **① 스쿠버홀릭 제주는 어떤 곳인가요?**(Safety First·Expertise·Experience 3카드 · `scuba-pool.jpg` · 신뢰 포인트 4 · 서비스 4) → **② PADI란? 그리고 교육 과정**(PADI·60주년 엠블럼 배지 2종 + `PADI 공식 교육 커리큘럼 · #491930` + PADI 소개 패널 + 통계 4(아이콘·카운트업) + 흐름 화살표 로드맵 + 스페셜티 4종 + 장애인 스킨스쿠버) → **③ 국내·외 투어**(대표 사진 3장: 서귀포 범섬 펀다이빙 · 제주 난파선 투어 · 발리 다이빙) & **해외 투어 숏폼 `#tourShortVideo`**(세로 9:16 카드, `리조트 풀장, 도미노 점프`) & **장비 렌탈 및 안내** → **④ 「등록·예약 후 바로 쓰는 스쿠버홀릭 도구」** 컴팩트 3칩 → 상담 안내
   - `PADI 학생기록·동의서` → https://myounguk.github.io/padi-student/ (KO/EN)
   - `SCUBA 투어 동의서` → https://myounguk.github.io/scuba-tour/ (KO/EN)
   - `제주 바람·파도·물때` → https://myounguk.github.io/jeju-wind/
@@ -111,12 +115,24 @@ sportslab-official/
 - `#map` 찾아오는 길 지점 카드 사진(`real-dome-pool.jpg`)도 새 사진으로 자동 교체. 예전 상담·대기 라운지 사진(`real-lounge.jpg`)은 파일만 보관(현재 페이지 미사용).
 - 생성 스크립트: `work/sportslab-official-source/make_pool_photos.py` (원본 `attachments/2026-12-24/`는 사이트 폴더에 복사하지 않음).
 
+### 대표영상 · 해외 투어 숏폼 · 중복 영상 정리 (2026-12-29)
+- **스쿠버홀릭 대표영상**: `attachments/2026-12-29/dp_color_video_1766802447-30ebaf48b45a4d9b9d1283901158e3be.mp4`(1280×720, 24fps, 13.62초, 5,224,817바이트, H.264 3.0Mbps + AAC 64kbps — 정어리 떼·하트 포즈·`SCUBA HOLIC` 워터마크) → `videos/scuba-sardine.mp4`(1280×720 H.264 High@3.1 `yuv420p`, 13.64초, **3,693,863바이트**, 2.17Mbps, 오디오 제거 `-an`(자동재생 무음), `-movflags +faststart`). 인코딩 `ffmpeg -an -c:v libx264 -preset slow -crf 27 -profile:v high -level 3.1 -pix_fmt yuv420p -movflags +faststart`(CRF 24=5.06MB · 26=4.13MB · 27=3.69MB 중 선택).
+- **대표영상 포스터**: 영상 4.6초 구간(하트 포즈가 완성되는 순간)을 자동 회전 그대로 1280×720으로 추출 → `images/scuba-sardine-video-poster.jpg`(1280×720 JPEG 품질 82·progressive·optimize, **108,418바이트**).
+- **대표영상 배치**: `index.html` `#scubaholic` 섹션의 상단 서브 링크 바로 아래, 기존 2열 영상 쇼케이스 **위**에 대표영상 `figure.video-showcase.scuba-hero-video` 추가. `max-width:1020px`(기존 2열 그리드와 같은 폭, 모바일 ≤640px margin-bottom 16px), `aspect-ratio 16/9`(PC 프레임 994×559 · 모바일 390 332×187), 태그 `SCUBAHOLIC · SARDINE`, 캡션 `정어리 떼 한가운데, 하트 포즈` / `은빛 정어리 떼가 물결처럼 펼쳐진 스쿠버홀릭 대표 수중 장면`, `autoplay muted loop playsinline preload="metadata" poster=... aria-label=...`, 토글 `#scubaSardineVideoToggle`, `setupShowcaseVideo('scubaSardineVideo','scubaSardineVideoToggle')` 연결. 기존 스쿠버홀릭 2영상은 그대로 유지.
+- **해외 투어 세로 숏폼**: `attachments/2026-12-29/IMG_7343-6984513791d2458ead5a5d8b456b2ed5.mp4`(10.38초, 4,046,418바이트 — 원본은 1280×720 + 회전 메타데이터 `rotation=-90`, 실제 화면은 세로 9:16) → ffmpeg 자동 회전으로 **720×1280**으로 인코딩(`-metadata:s:v:0 rotate=0`, H.264 High@3.1 `yuv420p`, 30fps, 10.38초, **3,257,356바이트**, 2.51Mbps, `-an`, `-movflags +faststart`, CRF 28; CRF 26=4.26MB · 27=3.74MB · 28=3.26MB 중 선택) → `videos/tour-global-short.mp4`. 포스터는 2.0초 구간(풀장으로 뛰어드는 도미노 점프 순간) → `images/tour-global-short-poster.jpg`(720×1280, **137,437바이트**, 품질 82).
+- **숏폼 배치**: `#scubaholic-tours` 국내·외 투어 카드 3장(`.tour-grid`) 바로 아래·안내문(`.voucher-note`) 위에 세로 숏폼 카드 `figure.video-showcase.tour-short` 배치. PC 최대 폭 340px(프레임 318×565, aspect 9/16, 카드 높이 679px), ≤640px 최대 폭 320px(프레임 298×530) 중앙 정렬, 태그 `GLOBAL TOUR · SHORT`, 캡션 `리조트 풀장, 도미노 점프` / `야자수와 빨간 파라솔 아래 풀장으로 이어지는 신나는 한 줄 점프`, `autoplay muted loop playsinline preload="metadata" poster=... aria-label=...`, 토글 `#tourShortVideoToggle`, `setupShowcaseVideo('tourShortVideo','tourShortVideoToggle')` 연결.
+- **중복 영상 정리(추가 안 함)**: 2026-12-29 추가 승인으로 받은 AQUATIKA 영상 2개는 저장소의 기존 영상과 같은 장면이어서 새로 넣지 않고 기존 파일을 유지했다.
+  - `attachments/2026-12-29/GX018053-…mp4`(8.97초, 3,367,564바이트) ↔ 기존 `videos/aquatika-motion.mp4`(9.01초, 216프레임, 2,656,505바이트): 같은 216프레임·같은 장면(PSNR 평균 42.8dB, t=0.5/2/4/6/8초 프레임 차이 4.9~7.1) → **기존 파일 유지**(더 가벼움).
+  - `attachments/2026-12-29/2026-08-28-130327-…mp4`(13.93초, 5,262,939바이트) ↔ 기존 `videos/aquatika-current.mp4`(13.93초, 334프레임, 4,147,765바이트): 같은 334프레임·같은 장면(t=4초 프레임 평균 차이 3.0) → **기존 파일 유지**(더 가벼움). 기존 캡션 `AQUATIKA 동적 수중운동`(물속 1:1 부력봉 지도) / `수중 조류발생기 트레이닝`(돔형 풀·조류발생기·아쿠아누들 수업)도 그대로.
+  - `범섬 작은동굴`(`GH010085-…mp4`)은 이번에도 넣지 않음.
+- **폰트 서브셋**: 새 캡션의 `펼·쳐·뛰·빨·솔·숏` 6자가 서브셋에 없어 `chars-v9.txt`(662자)로 재생성(133,340→134,668바이트), `index.html` 표시 문자·alt·aria-label 기준 cmap 누락 0건.
+
 ### 모션 · 영상 (2026-12-24 추가, 외부 라이브러리 0건)
 - **스크롤 등장(간이 AOS)**: 157개 요소에 `.reveal` — `IntersectionObserver`로 진입 시 `opacity 0→1`, `translateY(22px)→0`, 같은 줄 카드는 70ms 스태거(`--reveal-delay`). 이미 뷰포트 안 요소·IO 미지원·오류 시 즉시 표시, `prefers-reduced-motion: reduce`에서는 모션 자체를 켜지 않음(`html.motion` 미부여 → 콘텐츠 항상 보임).
 - **호버 확대·들림**: 카드(브랜드 3종·시설 갤러리·신뢰 포인트·로드맵/프로그램·투어·수강료/파트너 유형·인증서 등) `translateY(-4px)` + 그림자, 사진 래퍼 `overflow:hidden` 안의 `<img>` `scale(1.04)`.
 - **스크롤 진행 바**: 헤더 하단 3px, `#1d8a99`→`#42aab5`, `transform: scaleX()`.
 - **PADI 통계 카운트업**: `6,600` · `128,000` · `3천만+` · `60년+` — 뷰포트 진입 시 1회만 카운트, 종료 시 원래 텍스트와 완전히 동일.
-- **영상 4개**(`#aquatika` 2 + `#scubaholic` 2): `autoplay muted loop playsinline preload="metadata"` + 포스터, 뷰포트 밖에서는 자동 일시정지, 우하단 재생/일시정지 토글 버튼, `prefers-reduced-motion: reduce`면 자동재생 없이 포스터 정지(수동 토글로 재생 가능).
+- **영상 6개**(`#aquatika` 2 + `#scubaholic` 대표영상 1 + `#scubaholic` 쇼케이스 2 + `#scubaholic-tours` 해외 투어 세로 숏폼 1): `autoplay muted loop playsinline preload="metadata"` + 포스터, 뷰포트 밖에서는 자동 일시정지, 우하단 재생/일시정지 토글 버튼, `prefers-reduced-motion: reduce`면 자동재생 없이 포스터 정지(수동 토글로 재생 가능).
 
 ### SEO / 검색엔진 소유 확인 (기존 닷홈 head 값 승계)
 - `<link rel="canonical" href="https://sports-lab.kr">`, `og:url`, `og:image`(`https://sports-lab.kr/images/dome-exterior.jpg`)

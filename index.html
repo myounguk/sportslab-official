@@ -570,6 +570,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .tour-extra img{width:101px;height:57px;object-fit:cover;border-radius:9px;flex:none;display:block}
 .tour-extra figcaption{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.4;color:#b9cbd7}
 .tour-extra strong{font-size:12.5px;font-weight:800;color:#fff}
+.video-showcase.tour-short{max-width:340px;margin:26px auto 0;padding:10px 10px 0;border-radius:28px}
+.video-showcase.tour-short .vs-frame{aspect-ratio:9/16;border-radius:20px}
 
 .gear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .gear-item{background:#fff;border:1px solid var(--line-soft);border-radius:18px;padding:18px 18px;box-shadow:var(--shadow-sm)}
@@ -1067,6 +1069,7 @@ body.modal-open{overflow:hidden}
 .video-showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1020px;margin:4px auto 50px}
 .video-showcase{max-width:920px;margin:4px auto 50px;background:#fff;border:1px solid var(--line-soft);border-radius:30px;padding:12px 12px 0;box-shadow:var(--shadow-md);transition:transform .28s ease, box-shadow .28s ease;display:flex;flex-direction:column}
 .video-showcase-grid .video-showcase{max-width:none;margin:0}
+.scuba-hero-video{max-width:1020px;margin:0 auto 20px}
 .vs-frame{position:relative;border-radius:22px;overflow:hidden;background:#0b2a44;aspect-ratio:16/9}
 .vs-frame video{width:100%;height:100%;object-fit:cover;display:block;background:#0b2a44;transition:transform .6s cubic-bezier(.22,.8,.26,1)}
 .vs-tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(11,35,56,.72);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.1em;padding:7px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -1087,6 +1090,9 @@ body.modal-open{overflow:hidden}
   .video-showcase-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:38px}
   .video-showcase{border-radius:22px;padding:8px 8px 0;margin-bottom:38px}
   .video-showcase-grid .video-showcase{margin:0}
+  .scuba-hero-video{margin:0 auto 16px}
+  .video-showcase.tour-short{max-width:320px;margin:20px auto 0;border-radius:22px}
+  .video-showcase.tour-short .vs-frame{border-radius:16px}
   .vs-frame{border-radius:16px}
   .vs-tag{left:10px;top:10px;font-size:11px;padding:6px 10px}
   .vs-toggle{right:10px;bottom:10px;width:42px;height:42px}
@@ -2100,7 +2106,22 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
       <a href="#scubaholic-contact">상담 안내</a>
     </nav>
 
-    <!-- Motion showcase -->
+    <!-- Representative hero video: sardine run -->
+    <figure class="video-showcase scuba-hero-video" aria-label="스쿠버홀릭 제주 대표영상 — 정어리 떼">
+      <div class="vs-frame">
+        <video id="scubaSardineVideo" width="1280" height="720" src="videos/scuba-sardine.mp4" autoplay muted loop playsinline preload="metadata" poster="images/scuba-sardine-video-poster.jpg" aria-label="은빛 정어리 떼 한가운데에서 하트 포즈를 취하는 스쿠버홀릭 대표 영상"></video>
+        <span class="vs-tag"><span class="dot" aria-hidden="true"></span>SCUBAHOLIC · SARDINE</span>
+        <button class="vs-toggle" id="scubaSardineVideoToggle" type="button" aria-label="영상 일시정지" aria-controls="scubaSardineVideo">
+          <svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg>
+        </button>
+      </div>
+      <figcaption class="vs-caption">
+        <span class="vs-cap-ic" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+        <p><strong>정어리 떼 한가운데, 하트 포즈</strong><span class="vs-cap-sub">은빛 정어리 떼가 물결처럼 펼쳐진 스쿠버홀릭 대표 수중 장면</span></p>
+      </figcaption>
+    </figure>
+
     <!-- Motion showcase (2 videos) -->
     <div class="video-showcase-grid" aria-label="스쿠버홀릭 제주 실제 스쿠버 교육 영상">
       <figure class="video-showcase" aria-label="스쿠버홀릭 제주 수영장(제한수역) 스쿠버 교육 영상">
@@ -2355,6 +2376,21 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
         </div>
       </article>
     </div>
+    <!-- Overseas tour short-form (vertical 9:16) -->
+    <figure class="video-showcase tour-short" aria-label="해외 투어 숏폼 — 리조트 풀장 도미노 점프">
+      <div class="vs-frame">
+        <video id="tourShortVideo" width="720" height="1280" src="videos/tour-global-short.mp4" autoplay muted loop playsinline preload="metadata" poster="images/tour-global-short-poster.jpg" aria-label="야자수와 빨간 파라솔이 있는 리조트 풀장에서 다 함께 뛰어드는 도미노 점프 영상"></video>
+        <span class="vs-tag"><span class="dot" aria-hidden="true"></span>GLOBAL TOUR · SHORT</span>
+        <button class="vs-toggle" id="tourShortVideoToggle" type="button" aria-label="영상 일시정지" aria-controls="tourShortVideo">
+          <svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg>
+        </button>
+      </div>
+      <figcaption class="vs-caption">
+        <span class="vs-cap-ic" aria-hidden="true"><svg class="icon"><use href="#i-waves"/></svg></span>
+        <p><strong>리조트 풀장, 도미노 점프</strong><span class="vs-cap-sub">야자수와 빨간 파라솔 아래 풀장으로 이어지는 신나는 한 줄 점프</span></p>
+      </figcaption>
+    </figure>
     <p class="voucher-note">* 국내 제주·동해부터 필리핀, 몰디브, 이집트 등 전 세계 맞춤형 투어를 기획합니다. 투어 일정과 참가 조건은 상담 시 안내드립니다.</p>
 
     <!-- Gear -->
@@ -3309,6 +3345,8 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
   }
   setupShowcaseVideo('aquatikaVideo', 'aquatikaVideoToggle');
   setupShowcaseVideo('aquatikaCurrentVideo', 'aquatikaCurrentVideoToggle');
+  setupShowcaseVideo('scubaSardineVideo', 'scubaSardineVideoToggle');
+  setupShowcaseVideo('tourShortVideo', 'tourShortVideoToggle');
   setupShowcaseVideo('scubaPoolVideo', 'scubaPoolVideoToggle');
   setupShowcaseVideo('scubaVideo', 'scubaVideoToggle');
 
