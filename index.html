@@ -1113,7 +1113,7 @@ body.modal-open{overflow:hidden}
 .video-showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1020px;margin:4px auto 50px}
 .video-showcase{max-width:920px;margin:4px auto 50px;background:#fff;border:1px solid var(--line-soft);border-radius:30px;padding:12px 12px 0;box-shadow:var(--shadow-md);transition:transform .28s ease, box-shadow .28s ease;display:flex;flex-direction:column}
 .video-showcase-grid .video-showcase{max-width:none;margin:0}
-.scuba-hero-video{max-width:1020px;margin:0 auto 20px}
+.scuba-hero-video,.aqua-hero-video{max-width:1020px;margin:0 auto 20px}
 .vs-frame{position:relative;border-radius:22px;overflow:hidden;background:#0b2a44;aspect-ratio:16/9}
 .vs-frame video{width:100%;height:100%;object-fit:cover;display:block;background:#0b2a44;transition:transform .6s cubic-bezier(.22,.8,.26,1)}
 .vs-tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(11,35,56,.72);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.1em;padding:7px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -1134,7 +1134,7 @@ body.modal-open{overflow:hidden}
   .video-showcase-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:38px}
   .video-showcase{border-radius:22px;padding:8px 8px 0;margin-bottom:38px}
   .video-showcase-grid .video-showcase{margin:0}
-  .scuba-hero-video{margin:0 auto 16px}
+  .scuba-hero-video,.aqua-hero-video{margin:0 auto 16px}
   .video-showcase.tour-short{max-width:320px;margin:20px auto 0;border-radius:22px}
   .video-showcase.tour-short .vs-frame{border-radius:16px}
   .vs-frame{border-radius:16px}
@@ -1145,10 +1145,15 @@ body.modal-open{overflow:hidden}
   .vs-caption p strong{font-size:15.5px}
   .vs-caption .vs-cap-sub{font-size:13.5px}
 }
-/* 정어리 떼 대표영상: 우하단 SCUBA HOLIC 워터마크를 가리지 않도록 일시정지(||) 버튼을 좌측 하단으로 이동 */
-.scuba-hero-video .vs-toggle{right:auto;left:16px;bottom:16px}
+/* 대표영상(정어리 떼 · AQUATIKA 부력 바): 우하단 워터마크를 가리지 않도록 일시정지(||) 버튼을 좌측 하단으로 이동 */
+.scuba-hero-video .vs-toggle,.aqua-hero-video .vs-toggle{right:auto;left:16px;bottom:16px}
 @media (max-width:640px){
-  .scuba-hero-video .vs-toggle{right:auto;left:10px;bottom:10px}
+  .scuba-hero-video .vs-toggle,.aqua-hero-video .vs-toggle{right:auto;left:10px;bottom:10px}
+}
+/* 탭을 열면 대표영상이 탭 바 바로 아래에서 시작하도록 첫 블록 여백을 살짝 줄임 */
+.container > .video-showcase:first-child{margin-top:-18px}
+@media (max-width:640px){
+  .container > .video-showcase:first-child{margin-top:-14px}
 }
 
 /* ---------- Private qualification credentials (PQI) ---------- */
@@ -1335,7 +1340,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
   </div>
 </nav>
 <!-- ============ HERO ============ -->
-<section class="hero" id="top">
+<section class="hero tab-panel" id="top" data-tabpanel="lab" hidden>
   <div class="container hero-grid">
     <div class="hero-copy">
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>제주 서귀포 · 수중운동·재활 &amp; 스쿠버 교육</span>
@@ -1732,6 +1737,21 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 <!-- ============ AQUATIKA ============ -->
 <section class="section aquatika tab-panel" id="aquatika" data-tabpanel="aqua" hidden>
   <div class="container">
+    <!-- Representative hero video: buoyancy bar underwater exercise -->
+    <figure class="video-showcase aqua-hero-video" aria-label="AQUATIKA 대표영상 — 부력 바 수중운동">
+      <div class="vs-frame">
+        <video id="aquatikaHeroVideo" width="1280" height="720" src="videos/aquatika-hero-bar.mp4" autoplay muted loop playsinline preload="metadata" poster="images/aquatika-hero-bar-poster.jpg" aria-label="부력 바 2개를 잡고 물속에서 균형과 코어를 다지는 AQUATIKA 대표 영상"></video>
+        <span class="vs-tag"><span class="dot" aria-hidden="true"></span>AQUATIKA · BUOYANCY BAR</span>
+        <button class="vs-toggle" id="aquatikaHeroVideoToggle" type="button" aria-label="영상 일시정지" aria-controls="aquatikaHeroVideo">
+          <svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg>
+        </button>
+      </div>
+      <figcaption class="vs-caption">
+        <span class="vs-cap-ic" aria-hidden="true"><svg class="icon"><use href="#i-swim"/></svg></span>
+        <p><strong>부력 바를 잡고, 물속에서 균형과 코어를 다집니다</strong><span class="vs-cap-sub">맑은 타일 풀 물속에서 부력 바 2개로 이어가는 AQUATIKA 수중운동 대표 장면</span></p>
+      </figcaption>
+    </figure>
     <div class="section-head with-logo">
       <div class="section-badge aqua"><img src="images/logo-underwater.png" alt="AQUATIKA · Under Water LAB 공식 로고" width="512" height="512" loading="lazy" decoding="async"></div>
       <div class="section-head-body">
@@ -2148,6 +2168,21 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
 <!-- ============ SCUBAHOLIC ============ -->
 <section class="section scuba tab-panel" id="scubaholic" data-tabpanel="scuba">
   <div class="container">
+    <!-- Representative hero video: sardine run -->
+    <figure class="video-showcase scuba-hero-video" aria-label="스쿠버홀릭 제주 대표영상 — 정어리 떼">
+      <div class="vs-frame">
+        <video id="scubaSardineVideo" width="1280" height="720" src="videos/scuba-sardine.mp4" autoplay muted loop playsinline preload="metadata" poster="images/scuba-sardine-video-poster.jpg" aria-label="은빛 정어리 떼 한가운데에서 하트 포즈를 취하는 스쿠버홀릭 대표 영상"></video>
+        <span class="vs-tag"><span class="dot" aria-hidden="true"></span>SCUBAHOLIC · SARDINE</span>
+        <button class="vs-toggle" id="scubaSardineVideoToggle" type="button" aria-label="영상 일시정지" aria-controls="scubaSardineVideo">
+          <svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg>
+        </button>
+      </div>
+      <figcaption class="vs-caption">
+        <span class="vs-cap-ic" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+        <p><strong>정어리 떼 한가운데, 하트 포즈</strong><span class="vs-cap-sub">은빛 정어리 떼가 물결처럼 펼쳐진 스쿠버홀릭 대표 수중 장면</span></p>
+      </figcaption>
+    </figure>
     <div class="section-head with-logo">
       <div class="section-badge scuba"><img src="images/logo-scubaholic.png" alt="SCUBAHOLIC Diving 공식 로고" width="512" height="512" loading="lazy" decoding="async"></div>
       <div class="section-head-body">
@@ -2164,22 +2199,6 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
       <a href="#scubaholic-apps">예약 후 무료 도구</a>
       <a href="#scubaholic-contact">상담 안내</a>
     </nav>
-
-    <!-- Representative hero video: sardine run -->
-    <figure class="video-showcase scuba-hero-video" aria-label="스쿠버홀릭 제주 대표영상 — 정어리 떼">
-      <div class="vs-frame">
-        <video id="scubaSardineVideo" width="1280" height="720" src="videos/scuba-sardine.mp4" autoplay muted loop playsinline preload="metadata" poster="images/scuba-sardine-video-poster.jpg" aria-label="은빛 정어리 떼 한가운데에서 하트 포즈를 취하는 스쿠버홀릭 대표 영상"></video>
-        <span class="vs-tag"><span class="dot" aria-hidden="true"></span>SCUBAHOLIC · SARDINE</span>
-        <button class="vs-toggle" id="scubaSardineVideoToggle" type="button" aria-label="영상 일시정지" aria-controls="scubaSardineVideo">
-          <svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg>
-          <svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg>
-        </button>
-      </div>
-      <figcaption class="vs-caption">
-        <span class="vs-cap-ic" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
-        <p><strong>정어리 떼 한가운데, 하트 포즈</strong><span class="vs-cap-sub">은빛 정어리 떼가 물결처럼 펼쳐진 스쿠버홀릭 대표 수중 장면</span></p>
-      </figcaption>
-    </figure>
 
     <!-- Motion showcase (2 videos) -->
     <div class="video-showcase-grid" aria-label="스쿠버홀릭 제주 실제 스쿠버 교육 영상">
@@ -3333,7 +3352,14 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
     if(href.charAt(0) !== '#' || href.length < 2) return;
     var id = href.slice(1);
     try { id = decodeURIComponent(id); } catch(err){}
-    if(id === 'main' || id === 'top') return;
+    if(id === 'main') return;
+    /* 맨 위로(#top): 연구소 탭 히어로로 이동하지 않고, 현재 탭 그대로 페이지 맨 위로 스크롤 */
+    if(id === 'top'){
+      e.preventDefault();
+      if(window.history && history.replaceState) history.replaceState(null, '', '#top');
+      window.scrollTo({top: 0, left: 0, behavior: isReduced() ? 'auto' : 'smooth'});
+      return;
+    }
     if(TABS.indexOf(id) > -1){
       e.preventDefault();
       activate(id, {});
@@ -3365,6 +3391,12 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
       activate(raw, {noAnim: initial, updateHash: false});
       if(initial || prev !== raw) scrollToPanel(raw, !initial);
       return true;
+    }
+    /* #top은 연구소 탭 히어로(#top)가 아니라 페이지 맨 위를 뜻하므로 탭은 그대로 두고 위로만 이동 */
+    if(raw === 'top'){
+      if(initial) activate('scuba', {updateHash: false});
+      window.scrollTo(0, 0);
+      return false;
     }
     var el = document.getElementById(raw);
     if(el){
@@ -3620,6 +3652,7 @@ html.motion .reveal.is-visible.reveal-done{animation:none}
     }
     syncVideoUI();
   }
+  setupShowcaseVideo('aquatikaHeroVideo', 'aquatikaHeroVideoToggle');
   setupShowcaseVideo('aquatikaVideo', 'aquatikaVideoToggle');
   setupShowcaseVideo('aquatikaCurrentVideo', 'aquatikaCurrentVideoToggle');
   setupShowcaseVideo('scubaSardineVideo', 'scubaSardineVideoToggle');
